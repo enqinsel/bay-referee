@@ -1,6 +1,6 @@
 # BAY REFEREE — Production Mode
 
-Daily production means a usable publishing package with concise delivery, not another laboratory. Preserve the existing brand, football world, Engin voice, Whisper timing, referee avatar, captions, sound kit, watermark, sign-off and dubbing authorities. Motion Lab stays closed. Historical VAR/SAOT and backpass-1992 files stay untouched; do not migrate, rerender or copy them into a new episode.
+Deliver a usable publishing package with concise delivery. Apply the [editorial strategy](editorial-strategy.md) to the approved story. Preserve the existing brand, football world, Engin voice, Whisper timing, referee avatar, captions, sound kit, watermark, sign-off and dubbing authorities. Motion Lab stays closed. Historical VAR/SAOT and backpass-1992 files stay untouched. Leave their files in place and use the current episode's own media and timing.
 
 ## Trigger and input
 
@@ -10,10 +10,10 @@ Normal minimum input is a real **topic + canonical Turkish script**. Optional in
 
 - Derive an absent hook from the canonical script's viewer question; do not add an unspoken claim or silently rewrite supplied canonical wording.
 - Derive an absent slug as short lowercase ASCII words separated by hyphens. Transliterate Turkish letters; omit `.mp4`, spaces, slashes and punctuation. Examples: `backpass-1992`, `false-nine-vs-ten`, `bosman-rule`.
-- If full production is explicitly requested with a real topic but no script, research and write the script within that scope, then save its canonical authority before speech generation. A topic-only request without full-production intent stays at its requested editorial/planning scope.
+- If full production is explicitly requested with a real topic but no approved script, research and draft within that scope. Confirm the wording with the user before speech generation unless they have delegated the script decision. A topic-only request without full-production intent stays at its requested editorial/planning scope.
 - Ask only for a genuinely missing essential input or a material factual/authority conflict. Literal placeholders are not a topic or canonical script.
 
-Canonical text supplied by the user is the speech authority. Fact-check it before spending/rendering; resolve substantive inaccuracies or ambiguity without silently changing meaning. Routine slug, layout, hook selection and package choices need no separate approval. Covers are part of authorized full production, not a separate permission gate. Still honor current spending/upload authorization and provider requirements; do not treat the skill as unlimited credits or permission to publish.
+Canonical text supplied for production is the speech authority. Reuse topic and script approvals already given. Fact-check the wording before spending or rendering and resolve substantive inaccuracies or ambiguity without silently changing meaning. Routine slug, layout, hook selection and package choices need no separate approval. Covers are part of authorized full production, not a separate permission gate. Still honor current spending/upload authorization and provider requirements; do not treat the skill as unlimited credits or permission to publish.
 
 ## Episode root and safe initialization
 
@@ -126,18 +126,18 @@ Use `_work/` for raw provider outputs, requests/job records, rejected takes, ali
 
 Use [production-workflow.md](production-workflow.md) for research, authority and delivery quality, with these daily-package stages:
 
-1. Define the topic and viewer question. Apply [MEDIA-FIRST PRODUCTION](../SKILL.md#media-first-production) to select available genuine material and classify its intended use. Proceed with the authorized local edition when publication rights remain under review.
+1. Confirm the selected topic, viewer question and intended payoff. Apply [MEDIA-FIRST PRODUCTION](../SKILL.md#media-first-production) to select genuine material and classify its intended use. Verify each archive moment in the editable source, including any archive-led opening. If the exact clip is missing, use verified genuine context when it serves the beat and make its actual connection clear in the narration and edit. Where the material cannot support an essential beat, document the gap and return to the story framing or script authority before proceeding. Proceed with the authorized local edition when publication rights remain under review.
 2. Research and fact-check the actual claims; record sources and applicable dates.
-3. Freeze the canonical Turkish script in `01_script/script-tr.txt`.
+3. Freeze the approved canonical Turkish script in `01_script/script-tr.txt`. Outline the [story beats](editorial-strategy.md#story-structure) for this episode in `00_brief/brief.md`. Choose the runtime from the story and usable evidence within the user's limit, including the 0.7–1.0 second sign-off. Allow natural pauses and complete actions.
 4. Produce the Turkish Engin take through the locked Higgsfield / ElevenLabs v4 preset; preserve job/settings/source evidence.
 5. Run Whisper on the exact final Turkish WAV and map canonical words to measured spans.
-6. Identify semantic beats.
-7. Design inherited visual states.
+6. Map the opening, necessary context, significant developments and payoff to the exact Turkish take. Keep wordless holds tied to a visible reaction, decision or consequence.
+7. Design inherited visual states. Match claims to the verified moments and frame the key players, ball and goal when they are part of the action. Use the Football Comparison graphics where they clarify a specific relationship.
 8. Write the motion plan before rendering: **SCRIPT → FINAL VOICE → WHISPER → SEMANTIC BEATS → VISUAL STATES → MOTION PLAN**.
 9. Build the Turkish master composition around the real material selected for the critical moments.
 10. Integrate the full spoken Turkish captions. Add editorial emphasis only when the picture and transcript leave an important relationship unclear.
 11. Complete **SFX AUDIT REQUIRED**: record every semantic/motion event's named SFX or reasoned NONE, then place meaningful effects at the actual event times.
-12. Apply BAY REFEREE host and quiet watermark/brand attribution.
+12. Direct the BAY REFEREE host around the action and captions. Reduce or temporarily hide the host when the picture or archive speaker needs the space. Keep the quiet watermark.
 13. Add the approved short sign-off after the payoff; no intro bumper.
 14. Adapt the meaning into natural global English.
 15. Adapt the meaning into natural broad/LatAm Spanish.
@@ -148,7 +148,7 @@ Use [production-workflow.md](production-workflow.md) for research, authority and
 20. Complete internal technical/perceptual QA and the mandatory `DUB_DURATION_GATE`.
 21. Finalize manifest, `qa-report.json` and the two concise delivery/QA summaries.
 
-Stages 9–13 belong to the same final composition/mix; do not deliver a bare render then treat captions, sound or branding as optional extras. The final master is `1080×1920`, `30 fps`, H.264/AAC MP4. Use [format-and-brand.md](format-and-brand.md), [motion-grammar.md](motion-grammar.md) and [engine-and-qa.md](engine-and-qa.md) as appropriate. V1.1 visible choreography remains the reference; V1.2 principles are conditional. Do not copy VAR/SAOT layout or micro-easing constants. The avatar directs the explanation through meaningful pointing, card, whistle or decision gestures when warranted; props are not mandatory decoration.
+Stages 9–13 belong to the same final composition and mix. The final master is `1080×1920`, `30 fps`, H.264/AAC MP4. Use [format-and-brand.md](format-and-brand.md), [motion-grammar.md](motion-grammar.md) and [engine-and-qa.md](engine-and-qa.md) as appropriate. Match music, archive audio, transitions and pauses to the story. V1.1 visible choreography remains the reference; V1.2 principles are conditional. Select movement and timing for the current evidence and narration. Let the avatar point, show a card, use a whistle or signal a decision when the explanation gives the gesture meaning.
 
 ## Narration, captions and dubs
 
@@ -217,6 +217,8 @@ Keep `delivery-summary.txt` readable in about ten seconds: episode, TR master/na
 ## Internal QA and review policy
 
 **Normal successful daily production creates no review website and opens no review server.** Do not create a dashboard merely to demonstrate that QA occurred. Still inspect research, final voice/timing, motion plan and real 1× playback, actual caption/host geometry, all added overlay strings and rendered frames for source or archive stamps, SFX event audit and audible final mix, complete decode, DUB_DURATION_GATE plus semantic/cumulative EN/ES alignment, and all three covers' shared artwork/dimensions/mobile readability/crop. Use internal frame sequences, scripts, direct media playback and concise evidence records. Do not weaken quality checks because the delivery is concise, and do not claim listening if audio was not auditioned.
+
+During 1× playback, check that the opening image earns the viewer question, the evidence lines up with the narration, the crop retains the action and the payoff resolves the opening before the sign-off. Listen for clear speech and intentional use of music, silence and archive sound. Record any issue affecting the story in the existing QA evidence.
 
 The CLI can check actual PNG dimensions, required files/hashes, audio timeline/duration, final caption-audio authority and source-URL/scaffold errors. It does not establish that all three covers use identical art, that their critical content fits the central crop, that required credits are correctly placed at publication, or that localized SEO copy is natural. Inspect those separately and retain evidence; automated PASS cannot stand in for them.
 

@@ -18,9 +18,9 @@ Preserve the locked channel, green football world, avatar identity, voice, capti
 
 For every new episode, design motion from the start of storyboarding: **SCRIPT → FINAL VOICE → WHISPER → SEMANTIC BEATS → VISUAL STATES → MOTION PLAN**. Do not first finish a static video and then add motion as decoration. The motion plan connects each state to its source object, intended relationship, inherited state, focal action and next role before rendering. A specifically requested revision of existing footage remains within that revision's scope.
 
-Music/BPM never controls the voice or state boundaries. Use word/segment timestamps from the exact final take. In the historical VAR/SAOT word map, `transcript_path` is relative to `voice/higgsfield/eleven-v4/var-saot/`, not the project root; resolve it against that episode base and verify its declared hash. A semantic beat is a change of subject, relation, cause, active comparison side, evidence, state or payoff; it is not each spoken word.
+Use word and segment timestamps from the exact final take for spoken beats. Place any wordless beats at the moment a recorded action, reaction or consequence reads on screen. Let music support those boundaries and keep the voice at its natural pace. In the historical VAR/SAOT word map, `transcript_path` is relative to `voice/higgsfield/eleven-v4/var-saot/`, not the project root; resolve it against that episode base and verify its declared hash. A semantic beat is a change of subject, relation, cause, active comparison side, evidence, state or payoff; it is not each spoken word.
 
-Before a transition, identify the current object that can form the next state. Prefer a transform, attachment, handoff, dock, route, anchored line or retained context over a scene reset. A hard cut is valid when the narrative world changes. Object movement usually explains more than moving the camera. Use only a few compatible pattern families per episode, selected for the relation to explain.
+Before a graphic transition, identify the current object that can form the next state. Prefer a transform, attachment, handoff, dock, route, anchored line or retained context over a scene reset. In an archive passage, keep the camera on the meaningful action while it develops. A hard cut can mark a turn, flashback or shift of perspective when the story needs it. Object movement usually explains more than moving the camera. Select the few compatible patterns that clarify the current story.
 
 Consult [motion-pattern-library.md](motion-pattern-library.md) only for the categories needed. Consult [motion-review-checklist.md](motion-review-checklist.md) before render/delivery. Source observations and adaptation judgments are maintained separately in `brand/bay-referee/motion-research/`; they are not production laws.
 
@@ -62,15 +62,15 @@ Record the following before rendering:
 
 | Field | Required decision |
 |---|---|
-| narration range | exact final-take words, absolute seconds and frame boundaries |
+| narration range | exact final-take words, absolute seconds and frame boundaries. Mark the master time range of any intentional pause or wordless shot. |
 | semantic purpose | what relationship becomes understandable |
-| main object | a named football object, evidence object or word |
+| main object | a named football object, evidence object or word. For archive, identify the verified clip, source time range and visible action. |
 | inherited state | identities, positions, camera, paths, selected facts preserved from the previous state |
 | patterns | the smallest useful set; why each is needed |
 | focal event | the one event the viewer should follow |
-| text event | CAPTION / EDITORIAL TEXT / LABEL, authoritative wording, entrance/hold/exit |
-| avatar | target, existing pose, cause for switch; a still hold is valid |
-| sound | approved SFX candidate and visible contact; or intentional silence |
+| text event | CAPTION / EDITORIAL TEXT / LABEL, authoritative wording, entrance/hold/exit. Use NONE for a wordless beat without text and caption all spoken Turkish. |
+| avatar | target, existing pose and cause for switch when visible. Record timing and reason for any temporary hide. |
+| sound | approved SFX candidate and visible contact, permitted archive sound, narrative use of music or intentional silence |
 | hold | reading, inference or consequence. For static graphics held during speech beyond roughly 2–3s, identify what the viewer is reading or inferring. For live action, mark when the visible outcome is clear. |
 | exit | source object → next role/target; separately timed outgoing and incoming elements |
 
@@ -89,7 +89,7 @@ Never add motion just because a field looks empty. Default concurrent budget: **
 | line | anchor, measure, grow from tracked position | arbitrary sweep disconnected from players |
 | photo | frame, crop, cutout, physical layer, pinned evidence | full-screen slideshow by default |
 
-Real media is material inside the scene, not an automatic replacement for the entire video. Use it only when evidence benefits from it. A label identifies its object and may remain attached during travel; it must not become new narration. Don't invent facts from an abstract metaphor.
+Let verified footage or photography lead a real-event passage. Use the graphic repertoire when it clarifies a space, decision or relationship the viewer needs to understand. A label identifies its object and may remain attached during travel. Keep its wording tied to the evidence.
 
 ## Text roles
 
@@ -99,7 +99,7 @@ Keep exact wording from the current narration/text audit. Role colors remain sep
 
 ## Character and camera
 
-The host directs attention; it is not a perpetual motion source. Use GESTURE_LEAD/CONFIRM, GAZE_LEAD, YIELD_SPACE, REACTION or PROP_SEMANTIC only for a named target/cause. Existing raster poses are not an articulated rig: do not claim independent eye, hand or head motion that assets cannot provide. Prefer an appropriate existing pose and stable hold; never create intermediate anatomy by crossfading. Any lead must be bounded against the actual word event and logged.
+The host directs attention. Use GESTURE_LEAD/CONFIRM, GAZE_LEAD, YIELD_SPACE, REACTION or PROP_SEMANTIC only for a named target or cause. A critical archive beat can use a smaller host, a listening hold or a temporary hide (see [Host](format-and-brand.md#host)). Existing raster poses are not an articulated rig: do not claim independent eye, hand or head motion that assets cannot provide. Prefer an appropriate existing pose and stable hold; never create intermediate anatomy by crossfading. Any lead must be bounded against the actual word event and logged.
 
 Keep a fixed camera unless hierarchy, a spatial reveal, detail examination or world scale actually changes. Write that reason before moving it. No default slow zoom, random push-in or decorative parallax. A docked analysis can change scale while the camera remains fixed.
 
@@ -125,7 +125,7 @@ Instead: carry the existing object into the next role, preserve a selected fact 
 
 ## Deterministic build and preflight
 
-Same absolute timestamp + same inputs = same composition, regardless of render order. Keep existing engine conventions, final narration duration and integer-frame caption membership. Version revisions; never overwrite an approved master. A new library is not permission to rebuild the engine, replace speech or publish.
+Same absolute timestamp + same inputs = same composition, regardless of render order. Preserve final-take speech timing and integer-frame caption membership. Keep any intentional openings, holds and sign-off on the measured master timeline and account for them in full-duration dubs. Preserve the existing engine conventions and version revisions to protect approved masters.
 
 Before a full render: generate state strip, short consecutive frame sequences at critical transitions, and full 1080×1920 representatives. Inspect actual sequences as well as stills. Test repeated timestamps in shuffled order; verify object anchors, captions, avatar alpha, text authority, single focus and audio events. Record selected versus visibly executed patterns. For a motion revision, the review surface includes a transition loop or 6–12 timestamped side-by-side sequence frames for each test, in addition to 1× playback; a poster alone cannot demonstrate choreography. Visual inspection cannot prove speech/SFX quality if sound was not auditioned.
 
