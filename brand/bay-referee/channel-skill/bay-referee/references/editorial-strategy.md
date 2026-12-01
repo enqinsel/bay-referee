@@ -41,9 +41,11 @@ Choose the approach that best fits the story, the verified material and the inte
 - **Human story.** Center a meaningful act in the middle of competition, such as a mistake, regret, sacrifice, solidarity or respect.
 - **Cinematic flashback.** Show a striking outcome, return to the moments that led to it and give the opening image new meaning at the end.
 
+Use the [performance case studies](performance-case-studies.md) to find techniques and experiments that fit the current story and its evidence.
+
 ## Performance review
 
-When post-publication data is supplied or already accessible within the task, compare cumulative snapshots from publication to **48 hours** and from publication to **7 days**, separately for Instagram and YouTube. Use available Metricool reports or native exports. Record the platform, episode, published duration, source, publication and snapshot times, and the windows actually covered. Mark a missed or unavailable snapshot as missing, and label a different observation window with its actual age.
+When post-publication data is supplied or already accessible within the task, compare cumulative snapshots from publication to **48 hours** and from publication to **7 days**, separately for Instagram, YouTube and TikTok where data is available. Use available Metricool reports or native exports. Record the platform, episode, published duration, source, publication and snapshot times, and the windows actually covered. Mark a missed or unavailable snapshot as missing, and label a different observation window with its actual age if known.
 
 | Measure | How to report it |
 | --- | --- |
@@ -54,4 +56,6 @@ When post-publication data is supplied or already accessible within the task, co
 | Saves and comments | Record save rate where available, or calculate `saves ÷ views × 100` from matching counts and label it saves per view. Report comment count and recurring responses to the story or style when the comments are available. |
 | Replay and returning viewers | Report each separately when available and identify whether it describes the video or the account. |
 
-Keep platform definitions and denominators visible. Mark missing values as unavailable and preserve observed zeroes. Keep Instagram and YouTube conclusions separate. Distinguish the change between 48 hours and 7 days from differences between episodes. Where useful, compare similar previous episodes on the same platform at the same age and take length and distribution into account. Flag observations with thin or incomplete evidence. Use existing reports and briefs for this review without introducing an automation, dashboard or API integration. Carry relevant findings from prior episodes into the next production as part of the daily workflow.
+Keep each platform's conclusions separate and preserve the metric labels, definitions and denominators given by the source. When Instagram reports a rate for watching past three seconds, record its audience breakdown if shown. For YouTube Shorts, distinguish Views, Engaged views and Stayed to watch. Shorts' average view duration and average percentage viewed are based on engaged views. For TikTok, use the available post analytics for video views, average watch time, full-video watches or completion, and retention. Label paid metrics separately when the source shows them. [YouTube Studio metrics](https://support.google.com/youtube/answer/12220281?hl=en) · [TikTok post analytics](https://newsroom.tiktok.com/product-tutorial-tiktok-analytics/?lang=en)
+
+Mark missing values as unavailable and preserve observed zeroes. Distinguish the change between 48 hours and 7 days from differences between episodes. Where useful, compare similar previous episodes on the same platform at the same age and take length and distribution into account. Flag observations with thin or incomplete evidence. Use existing reports and briefs for this review without introducing an automation, dashboard or API integration. Carry relevant findings from prior episodes into the next production as part of the daily workflow.

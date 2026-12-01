@@ -49,7 +49,7 @@ Verify that all included uses are APPROVED for the intended release and that any
 
 ## 8. Review performance when data is available
 
-Compare the 48-hour and seven-day evidence using the [performance review approach](editorial-strategy.md#performance-review). Keep Instagram and YouTube observations separate, record data gaps and carry a concrete learning into the next production.
+Compare the 48-hour and seven-day evidence using the [performance review approach](editorial-strategy.md#performance-review). Keep observations separate by platform, record data gaps and carry a concrete learning into the next production.
 
 ## Version and authority discipline
 
