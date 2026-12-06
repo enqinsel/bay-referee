@@ -91,7 +91,7 @@ def measure(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--language', required=True, choices=('tr', 'en', 'es'))
+    parser.add_argument('--language', required=True, choices=('tr', 'en', 'de'))
     parser.add_argument('--source', type=Path, required=True, help='Clean speech aligned from picture time zero')
     parser.add_argument('--output', type=Path, required=True, help='New JSON file for this language')
     parser.add_argument('--total-frames', type=int, help='Optional final 30 fps picture length, including closure')

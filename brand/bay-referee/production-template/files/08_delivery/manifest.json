@@ -57,8 +57,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "script_es": {
-      "path": "01_script/script-es.txt",
+    "script_de": {
+      "path": "01_script/script-de.txt",
       "kind": "text",
       "required": true,
       "content_required": true,
@@ -157,8 +157,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "audio_es_wav": {
-      "path": "02_audio/es/narration-es.wav",
+    "audio_de_wav": {
+      "path": "02_audio/de/narration-de.wav",
       "kind": "audio",
       "required": true,
       "content_required": true,
@@ -167,8 +167,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "audio_es_mp3": {
-      "path": "02_audio/es/narration-es.mp3",
+    "audio_de_mp3": {
+      "path": "02_audio/de/narration-de.mp3",
       "kind": "audio",
       "required": true,
       "content_required": true,
@@ -177,8 +177,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "whisper_es": {
-      "path": "02_audio/es/whisper-es.json",
+    "whisper_de": {
+      "path": "02_audio/de/whisper-de.json",
       "kind": "json",
       "required": true,
       "content_required": true,
@@ -187,8 +187,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "word_map_es": {
-      "path": "02_audio/es/word-map-es.json",
+    "word_map_de": {
+      "path": "02_audio/de/word-map-de.json",
       "kind": "json",
       "required": true,
       "content_required": true,
@@ -227,8 +227,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "captions_es": {
-      "path": "04_captions/captions-es.srt",
+    "captions_de": {
+      "path": "04_captions/captions-de.srt",
       "kind": "captions",
       "required": true,
       "content_required": true,
@@ -357,8 +357,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "youtube_dub_es_wav": {
-      "path": "02_audio/es/youtube-dub-es.wav",
+    "youtube_dub_de_wav": {
+      "path": "02_audio/de/youtube-dub-de.wav",
       "kind": "audio",
       "required": true,
       "content_required": true,
@@ -367,8 +367,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "youtube_dub_es_mp3": {
-      "path": "02_audio/es/youtube-dub-es.mp3",
+    "youtube_dub_de_mp3": {
+      "path": "02_audio/de/youtube-dub-de.mp3",
       "kind": "audio",
       "required": true,
       "content_required": true,
@@ -377,8 +377,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "alignment_es": {
-      "path": "02_audio/es/youtube-dub-alignment-es.json",
+    "alignment_de": {
+      "path": "02_audio/de/youtube-dub-alignment-de.json",
       "kind": "json",
       "required": true,
       "content_required": true,
@@ -387,8 +387,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "aligned_word_map_es": {
-      "path": "02_audio/es/youtube-dub-word-map-es.json",
+    "aligned_word_map_de": {
+      "path": "02_audio/de/youtube-dub-word-map-de.json",
       "kind": "json",
       "required": true,
       "content_required": true,
@@ -477,8 +477,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "cover_es": {
-      "path": "05_cover/cover-es-1080x1920.png",
+    "cover_de": {
+      "path": "05_cover/cover-de-1080x1920.png",
       "kind": "image",
       "required": true,
       "content_required": true,
@@ -487,8 +487,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "title_es": {
-      "path": "06_social/title-es.txt",
+    "title_de": {
+      "path": "06_social/title-de.txt",
       "kind": "text",
       "required": true,
       "content_required": true,
@@ -497,8 +497,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "description_es": {
-      "path": "06_social/description-es.txt",
+    "description_de": {
+      "path": "06_social/description-de.txt",
       "kind": "text",
       "required": true,
       "content_required": true,
@@ -507,8 +507,8 @@
       "bytes": null,
       "generated_at": null
     },
-    "hashtags_es": {
-      "path": "06_social/hashtags-es.txt",
+    "hashtags_de": {
+      "path": "06_social/hashtags-de.txt",
       "kind": "text",
       "required": true,
       "content_required": true,
@@ -631,17 +631,17 @@
         "SEMANTIC_GATE": "NOT_RUN"
       }
     },
-    "es": {
+    "de": {
       "kind": "youtube_dub",
       "status": "PLANNED",
-      "wav_path": "02_audio/es/youtube-dub-es.wav",
-      "mp3_path": "02_audio/es/youtube-dub-es.mp3",
+      "wav_path": "02_audio/de/youtube-dub-de.wav",
+      "mp3_path": "02_audio/de/youtube-dub-de.mp3",
       "native": {
         "kind": "internal_native_narration",
-        "wav_path": "02_audio/es/narration-es.wav",
-        "mp3_path": "02_audio/es/narration-es.mp3",
-        "whisper_path": "02_audio/es/whisper-es.json",
-        "word_map_path": "02_audio/es/word-map-es.json"
+        "wav_path": "02_audio/de/narration-de.wav",
+        "mp3_path": "02_audio/de/narration-de.mp3",
+        "whisper_path": "02_audio/de/whisper-de.json",
+        "word_map_path": "02_audio/de/word-map-de.json"
       },
       "duration_seconds": {
         "wav": null,
@@ -654,7 +654,7 @@
         "padding_seconds": null,
         "auto_trimmed": false,
         "time_stretched": false,
-        "alignment_path": "02_audio/es/youtube-dub-alignment-es.json"
+        "alignment_path": "02_audio/de/youtube-dub-alignment-de.json"
       },
       "qa": {
         "DUB_DURATION_GATE": "NOT_RUN",
@@ -690,17 +690,17 @@
         "native_word_map_path": "02_audio/en/word-map-en.json"
       }
     },
-    "es": {
+    "de": {
       "status": "PLANNED",
-      "srt_path": "04_captions/captions-es.srt",
+      "srt_path": "04_captions/captions-de.srt",
       "authority": {
         "kind": "youtube_dub_aligned",
-        "audio_path": "02_audio/es/youtube-dub-es.wav",
+        "audio_path": "02_audio/de/youtube-dub-de.wav",
         "audio_sha256": null,
-        "word_map_path": "02_audio/es/youtube-dub-word-map-es.json",
-        "alignment_path": "02_audio/es/youtube-dub-alignment-es.json",
-        "native_whisper_path": "02_audio/es/whisper-es.json",
-        "native_word_map_path": "02_audio/es/word-map-es.json"
+        "word_map_path": "02_audio/de/youtube-dub-word-map-de.json",
+        "alignment_path": "02_audio/de/youtube-dub-alignment-de.json",
+        "native_whisper_path": "02_audio/de/whisper-de.json",
+        "native_word_map_path": "02_audio/de/word-map-de.json"
       }
     }
   }

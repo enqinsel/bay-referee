@@ -30,9 +30,9 @@ The portable checkout contains the production source, maintained skill, template
    node scripts/bay-referee-new-episode.mjs example-topic
    ```
 
-   The initializer writes empty/text/JSON scaffolding under `videolar/example-topic/`; it is not a video generator. It refuses an existing slug without modifying it. Provide a real topic and canonical Turkish script, or explicitly request research/script preparation within full Production Mode. Covers, social text and EN/ES packages follow the maintained skill’s delivery contract.
+   The initializer writes empty/text/JSON scaffolding under `videolar/example-topic/`; it is not a video generator. It refuses an existing slug without modifying it. Provide a real topic and canonical Turkish script, or explicitly request research/script preparation within full Production Mode. Covers, social text and EN/DE packages follow the maintained skill’s delivery contract.
 
-New episodes use the multilingual delivery contract: TR master/narration; full-length `youtube-dub-en.wav/.mp3` and `youtube-dub-es.wav/.mp3`; TR/EN/ES SRT, covers, titles, descriptions and hashtags; multilingual YouTube tags; research/credits and QA. Each language uses one editorial description across platforms. Keep source labels, archive stamps and image credits out of the video, covers and social copy. Preserve source records internally and original marks in the footage. If a licence requires public credit, verify a separate, discoverable placement the licence permits or replace the asset before release. All three covers share the same artwork and layout, with translated text inside the centered 1080×1350 safe area.
+New episodes use the multilingual delivery contract: TR master/narration; full-length `youtube-dub-en.wav/.mp3` and `youtube-dub-de.wav/.mp3`; TR/EN/DE SRT, covers, titles, descriptions and hashtags; multilingual YouTube tags; research/credits and QA. Each language uses one editorial description across platforms. Keep source labels, archive stamps and image credits out of the video, covers and social copy. Preserve source records internally and original marks in the footage. If a licence requires public credit, verify a separate, discoverable placement the licence permits or replace the asset before release. All three covers share the same artwork and layout, with translated text inside the centered 1080×1350 safe area.
 
 Run `npm run qa:bay-referee -- videolar/<slug>` on an existing package. The `DUB_DURATION_GATE` probes the actual final media with ffprobe and requires each final dub to match the entire master, including its closure, within ±50 ms. Preserve leading, middle and trailing silence; do not trim the upload file to narration length or time-stretch speech to pass. Separate checks require semantic alignment and no cumulative drift. A duration PASS alone is not delivery approval; follow the [current Production Mode QA contract](../brand/bay-referee/channel-skill/bay-referee/references/production-mode.md).
 
@@ -47,7 +47,7 @@ For a new episode, first establish the real picture coverage and publication rig
   --source path/to/aligned-tr.wav --total-frames 1935 --output path/to/mouth-tr.json
 ```
 
-Use the actual episode frame count at 30 fps. Repeat serially with the aligned English and Spanish speech tracks and separate output paths. The helper takes the shared Mac heavy-job lock, converts to 48 kHz mono PCM16, runs the phonetic recognizer with one worker, records the input and analysis hashes, and holds the resting mouth for the remaining frames. It preserves existing cue files.
+Use the actual episode frame count at 30 fps. Repeat serially with the aligned English and German speech tracks and separate output paths. The helper takes the shared Mac heavy-job lock, converts to 48 kHz mono PCM16, runs the phonetic recognizer with one worker, records the input and analysis hashes, and holds the resting mouth for the remaining frames. It preserves existing cue files.
 
 For the raster host, install its two additional Python dependencies in the existing production environment:
 

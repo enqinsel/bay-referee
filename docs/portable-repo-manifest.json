@@ -23,8 +23,8 @@
     "allocated_all_entry_bytes_sum": 15660253184,
     "allocated_unique_inode_bytes": 15650316288
   },
-  "source_worktree_bytes": 34194301,
-  "source_file_count": 273,
+  "source_worktree_bytes": 34254618,
+  "source_file_count": 277,
   "proposed_lfs_bytes": 0,
   "proposed_lfs_files": 0,
   "local_only_snapshot_bytes": 15388941987,
@@ -51,8 +51,8 @@
     },
     {
       "classification": "REQUIRED_IN_GIT",
-      "files": 231,
-      "bytes": 3651051
+      "files": 235,
+      "bytes": 3711368
     },
     {
       "classification": "SECRET_OR_PRIVATE",
@@ -13163,7 +13163,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 8303,
+      "estimated_bytes": 12637,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/SKILL.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13174,7 +13174,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 278,
+      "estimated_bytes": 277,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/agents/openai.yaml",
       "classification": "REQUIRED_IN_GIT",
@@ -13185,7 +13185,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 12164,
+      "estimated_bytes": 12980,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/references/engine-and-qa.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13196,7 +13196,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 12373,
+      "estimated_bytes": 15658,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/references/format-and-brand.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13207,7 +13207,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 16318,
+      "estimated_bytes": 17205,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/references/motion-grammar.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13229,7 +13229,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 5323,
+      "estimated_bytes": 5819,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/references/motion-review-checklist.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13240,7 +13240,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 22213,
+      "estimated_bytes": 27174,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/references/production-mode.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13251,7 +13251,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 7415,
+      "estimated_bytes": 10190,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/references/production-workflow.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13273,7 +13273,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 10736,
+      "estimated_bytes": 13142,
       "files": 1,
       "path": "brand/bay-referee/channel-skill/bay-referee/references/voice-and-dubbing.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13306,7 +13306,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 6269,
+      "estimated_bytes": 6664,
       "files": 1,
       "path": "brand/bay-referee/production-template/README.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13317,7 +13317,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 3716,
+      "estimated_bytes": 5896,
       "files": 1,
       "path": "brand/bay-referee/production-template/asset-manifest.schema.json",
       "classification": "REQUIRED_IN_GIT",
@@ -13350,7 +13350,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 3934,
+      "estimated_bytes": 4244,
       "files": 1,
       "path": "brand/bay-referee/production-template/files/00_brief/brief.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13407,7 +13407,7 @@
     {
       "estimated_bytes": 0,
       "files": 1,
-      "path": "brand/bay-referee/production-template/files/01_script/script-es.txt",
+      "path": "brand/bay-referee/production-template/files/01_script/script-de.txt",
       "classification": "REQUIRED_IN_GIT",
       "tracked_recommendation": true,
       "lfs_recommendation": false,
@@ -13427,7 +13427,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 2053,
+      "estimated_bytes": 2132,
       "files": 1,
       "path": "brand/bay-referee/production-template/files/05_cover/cover-brief.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13462,7 +13462,7 @@
     {
       "estimated_bytes": 0,
       "files": 1,
-      "path": "brand/bay-referee/production-template/files/06_social/description-es.txt",
+      "path": "brand/bay-referee/production-template/files/06_social/description-de.txt",
       "classification": "REQUIRED_IN_GIT",
       "tracked_recommendation": true,
       "lfs_recommendation": false,
@@ -13495,7 +13495,7 @@
     {
       "estimated_bytes": 0,
       "files": 1,
-      "path": "brand/bay-referee/production-template/files/06_social/hashtags-es.txt",
+      "path": "brand/bay-referee/production-template/files/06_social/hashtags-de.txt",
       "classification": "REQUIRED_IN_GIT",
       "tracked_recommendation": true,
       "lfs_recommendation": false,
@@ -13528,7 +13528,7 @@
     {
       "estimated_bytes": 0,
       "files": 1,
-      "path": "brand/bay-referee/production-template/files/06_social/title-es.txt",
+      "path": "brand/bay-referee/production-template/files/06_social/title-de.txt",
       "classification": "REQUIRED_IN_GIT",
       "tracked_recommendation": true,
       "lfs_recommendation": false,
@@ -13581,7 +13581,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 203,
+      "estimated_bytes": 1011,
       "files": 1,
       "path": "brand/bay-referee/production-template/files/07_assets/sources.md",
       "classification": "REQUIRED_IN_GIT",
@@ -13592,7 +13592,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 1747,
+      "estimated_bytes": 1939,
       "files": 1,
       "path": "brand/bay-referee/production-template/files/08_delivery/delivery-summary.txt",
       "classification": "REQUIRED_IN_GIT",
@@ -13614,7 +13614,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 1641,
+      "estimated_bytes": 1717,
       "files": 1,
       "path": "brand/bay-referee/production-template/files/08_delivery/qa-summary.txt",
       "classification": "REQUIRED_IN_GIT",
@@ -13823,7 +13823,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 9938,
+      "estimated_bytes": 10105,
       "files": 1,
       "path": "docs/SECOND-MACHINE-SETUP.md",
       "classification": "REQUIRED_IN_GIT",
@@ -14296,7 +14296,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 21290,
+      "estimated_bytes": 26005,
       "files": 1,
       "path": "engine/bay-referee/delivery-qa.mjs",
       "classification": "REQUIRED_IN_GIT",
@@ -15088,7 +15088,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 1994,
+      "estimated_bytes": 2027,
       "files": 1,
       "path": "package.json",
       "classification": "REQUIRED_IN_GIT",
@@ -15297,7 +15297,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 13089,
+      "estimated_bytes": 13118,
       "files": 1,
       "path": "scripts/portable-repo-manifest.py",
       "classification": "REQUIRED_IN_GIT",
@@ -15440,7 +15440,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 16469,
+      "estimated_bytes": 25492,
       "files": 1,
       "path": "tests/bay-referee-delivery-qa.test.mjs",
       "classification": "REQUIRED_IN_GIT",
@@ -15451,7 +15451,7 @@
       "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     },
     {
-      "estimated_bytes": 18126,
+      "estimated_bytes": 18396,
       "files": 1,
       "path": "tests/bay-referee-new-episode.test.mjs",
       "classification": "REQUIRED_IN_GIT",
@@ -15724,6 +15724,50 @@
       "reason": "Raw identity/clone evidence or provider job/download records; retained only locally.",
       "second_machine_need": false,
       "bootstrap_or_rebuild": "Not needed: use approved transformed avatar and authorized Engin connector voice."
+    },
+    {
+      "estimated_bytes": 2838,
+      "files": 1,
+      "path": "brand/bay-referee/channel-skill/bay-referee/scripts/voice-preflight.mjs",
+      "classification": "REQUIRED_IN_GIT",
+      "tracked_recommendation": true,
+      "lfs_recommendation": false,
+      "reason": "Reusable runtime, locked authority, schema, template, test or reviewed setup documentation.",
+      "second_machine_need": true,
+      "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
+    },
+    {
+      "estimated_bytes": 8257,
+      "files": 1,
+      "path": "brand/bay-referee/channel-skill/bay-referee/references/editorial-strategy.md",
+      "classification": "REQUIRED_IN_GIT",
+      "tracked_recommendation": true,
+      "lfs_recommendation": false,
+      "reason": "Reusable runtime, locked authority, schema, template, test or reviewed setup documentation.",
+      "second_machine_need": true,
+      "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
+    },
+    {
+      "estimated_bytes": 6615,
+      "files": 1,
+      "path": "brand/bay-referee/channel-skill/bay-referee/references/performance-case-studies.md",
+      "classification": "REQUIRED_IN_GIT",
+      "tracked_recommendation": true,
+      "lfs_recommendation": false,
+      "reason": "Reusable runtime, locked authority, schema, template, test or reviewed setup documentation.",
+      "second_machine_need": true,
+      "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
+    },
+    {
+      "estimated_bytes": 4371,
+      "files": 1,
+      "path": "tests/bay-referee-voice.test.mjs",
+      "classification": "REQUIRED_IN_GIT",
+      "tracked_recommendation": true,
+      "lfs_recommendation": false,
+      "reason": "Reusable runtime, locked authority, schema, template, test or reviewed setup documentation.",
+      "second_machine_need": true,
+      "bootstrap_or_rebuild": "Restore through Git; run setup for dependencies."
     }
   ],
   "candidates": [
@@ -15761,7 +15805,7 @@
       "path": "README.md",
       "bytes": 16277,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "2fa145b2928df20ae2f1238aa6e05491694b62364a62fd642c1cd7c474d24755"
+      "sha256": "728e60850b51452f6750f18aded503ccee52b3b289361ea5be117a71f1365776"
     },
     {
       "path": "brand/bay-referee/avatar/master/referee-master.png",
@@ -15957,33 +16001,39 @@
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/SKILL.md",
-      "bytes": 8303,
+      "bytes": 12637,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "db88c3a38c3e5974b51fbb6f8999ab33e54b0df305010722824c94974dbaa3a0"
+      "sha256": "f32ab86c930e0ca19c070f2e9d72f239bf7157fc90d929aba1c9280dda2af756"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/agents/openai.yaml",
-      "bytes": 278,
+      "bytes": 277,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "5fe562f88cbd0057d493f70d06b7ca94699622332c23e8012687104ec22b5631"
+      "sha256": "4fa8d5c19c6510d12cdfdfc92c46da2470468b2b376380a726f530fe8d41b587"
+    },
+    {
+      "path": "brand/bay-referee/channel-skill/bay-referee/references/editorial-strategy.md",
+      "bytes": 8257,
+      "classification": "REQUIRED_IN_GIT",
+      "sha256": "78ee95c2473c3dbaef26d6bce402750542d2cee465a74b62cfbebbe857ba8896"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/engine-and-qa.md",
-      "bytes": 12164,
+      "bytes": 12980,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "8d7bc48c9709c2fa792ebf342b48b639f6904ab938e6082981a07d36fbe9f230"
+      "sha256": "19334ae9d0cd8646ea5c35c00db70ea9f5019c30ed8e1bb372843db7b78875b5"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/format-and-brand.md",
-      "bytes": 12373,
+      "bytes": 15658,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "1d13f1cf3e54a376fa86754170d7867f15f53ecc1835827c5f98ce55841350e1"
+      "sha256": "3dc8e02d7e425eed2c88f14893cd417e9f6b072ec6811a7d2b9f5006f6a3418f"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/motion-grammar.md",
-      "bytes": 16318,
+      "bytes": 17205,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "06bb6c280f62e19f8278c4363c26f95cd70bbbe5599c715b877401dc72ba178f"
+      "sha256": "8f18932587c482928aa6ca0b501319e71158e66a9d345ec125181b10dc85910b"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/motion-pattern-library.md",
@@ -15993,33 +16043,45 @@
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/motion-review-checklist.md",
-      "bytes": 5323,
+      "bytes": 5819,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "7c5ddabd165d43595d6d0229a18b07e0f9e11e4876642d32beed13d01eb66255"
+      "sha256": "6a221ca3f10618b0540037862d4ca7f7b942d0385ba8222df51c22eb301f59f1"
+    },
+    {
+      "path": "brand/bay-referee/channel-skill/bay-referee/references/performance-case-studies.md",
+      "bytes": 6615,
+      "classification": "REQUIRED_IN_GIT",
+      "sha256": "883a87052b0ea448b5ee2c56dde4283b3bfa06d52b9d73d06a759f0fb4b76bb4"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/production-mode.md",
-      "bytes": 22213,
+      "bytes": 27174,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "ce5ad3b11ab31e95d2c7bc3996ff196262298f785b04f866051eba3f4a2ee2f6"
+      "sha256": "c6b78999def6f6754dde9905aba397ef9daf78bcc879ed88f48869979f4434ed"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/production-workflow.md",
-      "bytes": 7415,
+      "bytes": 10190,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "81b2ba0b7e92235ba674c6980a8e18cf42adcd1b34e73bac382d6bb1a49a579f"
+      "sha256": "d10bac4972362dbf3b376d7fe19e7431e2bb62779cdfb2c2a39842e1f9e3c87e"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/resource-safety.md",
       "bytes": 3258,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "2a9ef8870e4c58f9c938d2c4d10999c33fb22a1a7c932552be9005d895620cf5"
+      "sha256": "73bfb964a28cd5fd4ee2c2bef918abdec62c0a32bb3b1ecade959c55947b409e"
     },
     {
       "path": "brand/bay-referee/channel-skill/bay-referee/references/voice-and-dubbing.md",
-      "bytes": 10736,
+      "bytes": 13142,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "c45b27b983823c1ae40ab183f35da28fbe4364e3a5ca558af3d27f1866b9968c"
+      "sha256": "10cedabd3160d328a4e473f8f0d928bb5f0e6aec212647ad365d3227130ced37"
+    },
+    {
+      "path": "brand/bay-referee/channel-skill/bay-referee/scripts/voice-preflight.mjs",
+      "bytes": 2838,
+      "classification": "REQUIRED_IN_GIT",
+      "sha256": "bcada3b89abe0e5ac9f0210f2d82553ca5694f4bb7c53d9e97bb47ca3ead818c"
     },
     {
       "path": "brand/bay-referee/motion-research/consolidation-decision.json",
@@ -16035,15 +16097,15 @@
     },
     {
       "path": "brand/bay-referee/production-template/README.md",
-      "bytes": 6269,
+      "bytes": 6664,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "e0ff61a46f9662e0dad59baeb6d6698b156080e98b7e1981220a790b8f6d5f1f"
+      "sha256": "a414a159c14a5febfb081f80f8a16714ae30f27ce485d89cd35a427638ee0f5d"
     },
     {
       "path": "brand/bay-referee/production-template/asset-manifest.schema.json",
-      "bytes": 3716,
+      "bytes": 5896,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "84dd37aa1ce4452f9626afd72348842f9a06b494b693c10b221bdf3649fec4b5"
+      "sha256": "efd1efafe7ece0ceb5b777fc8a5c953657aded670d0a8ee9564092b148e10b58"
     },
     {
       "path": "brand/bay-referee/production-template/claims-sources.schema.json",
@@ -16055,19 +16117,19 @@
       "path": "brand/bay-referee/production-template/episode.schema.json",
       "bytes": 3451,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "c58d918ddaa005d43a8e0d5ee161430928fd7a9925b3cedb83c0b8c372576f1c"
+      "sha256": "cf80015fc5ae39f9f6cd23d9513963a8207de8ac3f1f40fb038a94bbee1159c7"
     },
     {
       "path": "brand/bay-referee/production-template/files/00_brief/brief.md",
-      "bytes": 3934,
+      "bytes": 4244,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "5683f256c77316b15ec852a062a0711dd91c85670ccfc92c8df06ae5a9397c74"
+      "sha256": "7b658e2c14b5101388f60145d2d9aaa68afd2f18b12b4256cdf51957bf5d66ba"
     },
     {
       "path": "brand/bay-referee/production-template/files/00_brief/episode.json",
       "bytes": 741,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "d513352484db999a6d90f2b441051a3df7690711259ac7c0320d1b92c493399e"
+      "sha256": "c69aeead31749b8806b24addc619810969cf089901ac5c79bd269223905ad8af"
     },
     {
       "path": "brand/bay-referee/production-template/files/00_brief/topic.txt",
@@ -16088,7 +16150,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "brand/bay-referee/production-template/files/01_script/script-es.txt",
+      "path": "brand/bay-referee/production-template/files/01_script/script-de.txt",
       "bytes": 0,
       "classification": "REQUIRED_IN_GIT",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -16101,9 +16163,9 @@
     },
     {
       "path": "brand/bay-referee/production-template/files/05_cover/cover-brief.md",
-      "bytes": 2053,
+      "bytes": 2132,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "cf0d2b190476bb7c0c496fd099a6dc10db64cb1965fcd137ecd4146a0db21fd8"
+      "sha256": "a96f96ca77972db31e0bd5c176de0232039104bd9e7393804d3b2cbf83ca622e"
     },
     {
       "path": "brand/bay-referee/production-template/files/05_cover/cover-title.txt",
@@ -16118,7 +16180,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "brand/bay-referee/production-template/files/06_social/description-es.txt",
+      "path": "brand/bay-referee/production-template/files/06_social/description-de.txt",
       "bytes": 0,
       "classification": "REQUIRED_IN_GIT",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -16136,7 +16198,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "brand/bay-referee/production-template/files/06_social/hashtags-es.txt",
+      "path": "brand/bay-referee/production-template/files/06_social/hashtags-de.txt",
       "bytes": 0,
       "classification": "REQUIRED_IN_GIT",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -16154,7 +16216,7 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "brand/bay-referee/production-template/files/06_social/title-es.txt",
+      "path": "brand/bay-referee/production-template/files/06_social/title-de.txt",
       "bytes": 0,
       "classification": "REQUIRED_IN_GIT",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -16185,51 +16247,51 @@
     },
     {
       "path": "brand/bay-referee/production-template/files/07_assets/sources.md",
-      "bytes": 203,
+      "bytes": 1011,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "76020f4e56028597b62d7d4917c75062818c8cde552a7a8f307092b35b41b268"
+      "sha256": "9c3f1188d4e6b6f32738e6a9c8f81815212d1c8f62f0f27a7949a3968c5769a2"
     },
     {
       "path": "brand/bay-referee/production-template/files/08_delivery/delivery-summary.txt",
-      "bytes": 1747,
+      "bytes": 1939,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "4195d868f955294dc3314684f119501073727a5c4d97ab6bbebb66687e7c30c4"
+      "sha256": "65ebfc86d631389ae500bb56472762973010a46ef7ffb7ca0656693b4400b037"
     },
     {
       "path": "brand/bay-referee/production-template/files/08_delivery/manifest.json",
       "bytes": 18438,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "2701002c167c519b02fc694522702549ee714e5e851ba8a73ec5f0819036cc85"
+      "sha256": "21b1e8318b277d1819f8dcd971cadd99f08c7c722d38c4f61cf37855a0f2be34"
     },
     {
       "path": "brand/bay-referee/production-template/files/08_delivery/qa-summary.txt",
-      "bytes": 1641,
+      "bytes": 1717,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "9a08452b7c1fdec5e6444d2963f357cad4c96b1a7ccb3baf5274147c523bbde5"
+      "sha256": "64c49d2e0d43e4a4569a76128527e4a62851a30c8494afbc6003016f20d99d28"
     },
     {
       "path": "brand/bay-referee/production-template/files/08_delivery/semantic-sync.json",
       "bytes": 658,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "f74c9da76328071f4d86cba593a171a95d7af50154da5b00acae8b31e662f593"
+      "sha256": "504cdfb5babe58e811f22f8d1935d52e7ada2d0738205e40035d954f63846ec8"
     },
     {
       "path": "brand/bay-referee/production-template/layout.json",
       "bytes": 3067,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "e708e02ee62d10c895459b4594c8b7e3405c3d426d576d22e5535fb325575611"
+      "sha256": "43c3f38c6e6f294cb66ded5f6b34b96b993150dcd1cf07d0586dd397bd1d498f"
     },
     {
       "path": "brand/bay-referee/production-template/manifest.schema.json",
       "bytes": 76444,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "fc2f1be5c2548589e68f78aac5747d05e748bbab6fdcc06a5b0222a49e2c46f1"
+      "sha256": "2657106f9f5afb4f71fb6a923ae5970c714d065b97c9cae0461bc91f410b728d"
     },
     {
       "path": "brand/bay-referee/production-template/semantic-sync.schema.json",
       "bytes": 8558,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "29af14a8d88a0ebf5d5864ea754d17e32b7f22d98effd9f300860f62c74da6de"
+      "sha256": "906804930ef6e06d81a28e85989a9a64c790e6d9383e1de268e4a40863b85ed9"
     },
     {
       "path": "brand/bay-referee/profile/profile-square-128.png",
@@ -16365,9 +16427,9 @@
     },
     {
       "path": "docs/SECOND-MACHINE-SETUP.md",
-      "bytes": 9938,
+      "bytes": 10105,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "ce324b3667b977e8b47ae35a53f4b7477dbe0d58274ca216096a4781727f0be6"
+      "sha256": "5f177c2b0d4d8acad8bbc8d3776c4909fe5788cdb86cdd8ec475c7712dadbeba"
     },
     {
       "path": "docs/TRANSCRIPTION.md",
@@ -16623,9 +16685,9 @@
     },
     {
       "path": "engine/bay-referee/delivery-qa.mjs",
-      "bytes": 21290,
+      "bytes": 26005,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "4c7b9bc29e1517a36d6120b27856af0c4fe2acc80141f92c709b2398d590cf94"
+      "sha256": "50699766f46dbc473336babe8db7c3ca3352930bb25a142c8db012c9b931d550"
     },
     {
       "path": "engine/bay-referee/highlight-system.mjs",
@@ -17073,9 +17135,9 @@
     },
     {
       "path": "package.json",
-      "bytes": 1994,
+      "bytes": 2027,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "b28fc4275aba178ebb4f7e7ddd472fe50b02c2df140ad28f9fa4f9b3652f5cfa"
+      "sha256": "3f81fcb281bd69c281b4aabb6fe71b34d6d500d1b31df2573dc8be8ec74bc12c"
     },
     {
       "path": "requirements-lock-macos-arm64.txt",
@@ -17141,13 +17203,13 @@
       "path": "scripts/bay-referee-mouth-cues.py",
       "bytes": 5346,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "c096939117f92ab71a576cd6971f47e6d5eee0d8ea8f0fa5893d913f836a9048"
+      "sha256": "ea7ae3ec0bfc16789f4b42080a05d8982f80bf6b9b90bca3254d8a8205f93b55"
     },
     {
       "path": "scripts/bay-referee-new-episode.mjs",
       "bytes": 11903,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "fd1ad02865780dfd73763d1cb3e1b49abfe151abf8e4ef65d4f83f36438d7e0b"
+      "sha256": "f16fbc36c70d99c0c497fb86c47f08560d8eab5fea1149a5a43f28dabd3b4101"
     },
     {
       "path": "scripts/doctor.mjs",
@@ -17187,9 +17249,9 @@
     },
     {
       "path": "scripts/portable-repo-manifest.py",
-      "bytes": 13089,
+      "bytes": 13118,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "09e646852332f4a2d56868156f0da50be3eff9ea246970a650dfdfdde796d2be"
+      "sha256": "3ecad94a433d39127e4612f07c29cb89c4d7ddd7fd4e4e2e556841a1c885ea8b"
     },
     {
       "path": "scripts/portable-smoke.mjs",
@@ -17265,15 +17327,21 @@
     },
     {
       "path": "tests/bay-referee-delivery-qa.test.mjs",
-      "bytes": 16469,
+      "bytes": 25492,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "568cd95fc96d3fcf780f267f9506e016bddbe0478b608f2ef612dac1814567f6"
+      "sha256": "50bfb7e957df41be78db9a1da5b9a60b5a91f3752477d4d1cc354726797802bd"
     },
     {
       "path": "tests/bay-referee-new-episode.test.mjs",
-      "bytes": 18126,
+      "bytes": 18396,
       "classification": "REQUIRED_IN_GIT",
-      "sha256": "145d748b9d60c4cf6c1a2084653f600a495882ab4cee97772ba72ba32ee24376"
+      "sha256": "aaec23978740471c394ee85917a748d58db3395d02b9242a6f96c8facace9b91"
+    },
+    {
+      "path": "tests/bay-referee-voice.test.mjs",
+      "bytes": 4371,
+      "classification": "REQUIRED_IN_GIT",
+      "sha256": "a4ded915a4bcdbc0dce62c5da15b506ea4fb3a3420d432d6e29b5913202e67ad"
     },
     {
       "path": "tests/captions-v3.test.mjs",
@@ -17556,5 +17624,5 @@
     "File paths and hashes are evidence, not permission to publish.",
     "The reviewed source list was refreshed on 2026-11-13 for media-first production, Rhubarb and shared Mac resource controls."
   ],
-  "source_refresh_date": "2026-11-13"
+  "source_refresh_date": "2026-12-05"
 }

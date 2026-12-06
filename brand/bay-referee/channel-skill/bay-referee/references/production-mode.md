@@ -34,7 +34,7 @@ Reusable runtime: `engine/bay-referee/production.mjs`. Reusable templates: `bran
 ## Mandatory Mac mini M4 / 16 GB resource gate
 
 Read [resource-safety.md](resource-safety.md) before any local heavy work. Run
-TR, EN and ES Whisper sequentially. Never overlap FFmpeg, video rendering,
+TR, EN and DE Whisper sequentially. Never overlap FFmpeg, video rendering,
 Whisper or another memory-intensive job, even from different Codex sessions.
 Use `python3 scripts/heavy-job.py --label <stage> -- <command> <args>` for each
 custom heavy stage; the stable shared `flock` is outside the checkout. If busy,
@@ -56,7 +56,7 @@ videolar/<slug>/
   01_script/
     script-tr.txt
     script-en.txt
-    script-es.txt
+    script-de.txt
     claims-sources.json
   02_audio/
     tr/
@@ -73,37 +73,37 @@ videolar/<slug>/
       narration-en.mp3
       whisper-en.json
       word-map-en.json
-    es/
-      youtube-dub-es.wav
-      youtube-dub-es.mp3
-      youtube-dub-alignment-es.json
-      youtube-dub-word-map-es.json
-      narration-es.wav
-      narration-es.mp3
-      whisper-es.json
-      word-map-es.json
+    de/
+      youtube-dub-de.wav
+      youtube-dub-de.mp3
+      youtube-dub-alignment-de.json
+      youtube-dub-word-map-de.json
+      narration-de.wav
+      narration-de.mp3
+      whisper-de.json
+      word-map-de.json
   03_video/
     <slug>-bay-referee-tr.mp4
   04_captions/
     captions-tr.srt
     captions-en.srt
-    captions-es.srt
+    captions-de.srt
   05_cover/
     cover-tr-1080x1920.png
     cover-en-1080x1920.png
-    cover-es-1080x1920.png
+    cover-de-1080x1920.png
     cover-title.txt
     cover-brief.md
   06_social/
     title-tr.txt
     title-en.txt
-    title-es.txt
+    title-de.txt
     description-tr.txt
     description-en.txt
-    description-es.txt
+    description-de.txt
     hashtags-tr.txt
     hashtags-en.txt
-    hashtags-es.txt
+    hashtags-de.txt
     youtube-tags.txt
   07_assets/
     sources.md
@@ -118,9 +118,13 @@ videolar/<slug>/
   _work/
 ```
 
-The minimum publishing contract is the TR master and narration; final EN/ES `youtube-dub` WAV/MP3 files; TR/EN/ES SRTs matched to final audio; all three covers and each language's title/description/hashtags; the shared YouTube tags; and credits, internal research/provenance, manifest and QA. EN/ES `narration-*`, native Whisper and word maps are retained **internal sources**, not substitutes for final YouTube dubs. The manifest must distinguish those roles and bind each final SRT to the correct final audio hash and timing authority.
+The minimum publishing contract is the TR master and narration; final EN/DE `youtube-dub` WAV/MP3 files; TR/EN/DE SRTs matched to final audio; all three covers and each language's title/description/hashtags; the shared YouTube tags; and credits, internal research/provenance, manifest and QA. EN/DE `narration-*`, native Whisper and word maps are retained **internal sources**, not substitutes for final YouTube dubs. The manifest must distinguish those roles and bind each final SRT to the correct final audio hash and timing authority.
 
 Use `_work/` for raw provider outputs, requests/job records, rejected takes, alignment intermediates, motion plans, render code, frame sequences and detailed QA. Put actual final upload files at the named package paths above, never only in `_work/`. Keep internal research, source narration, licensed library raws and identity references out of automatic publication/review exposure. Existing shared approved assets may remain referenced by the asset manifest; do not duplicate the entire asset library.
+
+## Voice check for every language
+
+After each script is frozen, follow [offline cost and real generation](voice-and-dubbing.md#offline-cost-and-real-generation) before any TR, EN or DE take. Record local counts and UNKNOWN when no verified rate exists. Never request a remote audio quote. Script approval and Production Mode alone do not authorize third-party transfer or charges. Require explicit authorization for both and a fresh local reservation before submission. On review denial, missing approval, or uncertain outcome leave TTS_PENDING, record the exact next approval or reconciliation needed and continue archive, covers and social work. Do not repeat a blocked call or use an equivalent route.
 
 ## Production sequence
 
@@ -140,9 +144,9 @@ Use [production-workflow.md](production-workflow.md) for research, authority and
 12. Direct the BAY REFEREE host around the action and captions. Reduce or temporarily hide the host when the picture or archive speaker needs the space. Keep the quiet watermark.
 13. Add the approved short sign-off after the payoff; no intro bumper.
 14. Adapt the meaning into natural global English.
-15. Adapt the meaning into natural broad/LatAm Spanish.
+15. Adapt the meaning into natural Standard German.
 16. Produce and preserve English Engin narration, native Whisper and word map; build the final full-duration YouTube dub and matching SRT.
-17. Produce and preserve Spanish Engin narration, native Whisper and word map; build the final full-duration YouTube dub and matching SRT.
+17. Produce and preserve German Engin narration, native Whisper and word map; build the final full-duration YouTube dub and matching SRT.
 18. Produce the three localized covers from one shared art/layout and record their text/brief.
 19. Write each language's title, shared-platform description and hashtags, plus one balanced multilingual YouTube tag list.
 20. Complete internal technical/perceptual QA and the mandatory `DUB_DURATION_GATE`.
@@ -156,11 +160,11 @@ Use [voice-and-dubbing.md](voice-and-dubbing.md) for the actual preset, natural 
 
 Preserve narrator identity; never silently use a rejected engine or new clone. Keep the approved natural take in `02_audio/<lang>/narration-<lang>.wav/.mp3`, with its own raw Whisper, word map and hashes. Turkish burned captions cover all canonical speech in meaningful short chunks using the approved style and actual frame membership; `captions-tr.srt` reflects the final master caption chunks.
 
-Every new full-production episode requires `02_audio/en/youtube-dub-en.wav` and `.mp3`, and `02_audio/es/youtube-dub-es.wav` and `.mp3`. These are the **final alternate soundtracks** for the one Turkish visual master, not narration-only exports or separately rendered EN/ES videos. Each starts at the master's t=0 and spans its full measured duration, including the closing sign-off and approved three-whistle closure. Keep required shared event SFX in the alternate mix; replace the Turkish soundtrack with it rather than layering both or adding a second whistle.
+Every new full-production episode requires `02_audio/en/youtube-dub-en.wav` and `.mp3`, and `02_audio/de/youtube-dub-de.wav` and `.mp3`. These are the **final alternate soundtracks** for the one Turkish visual master, not narration-only exports or separately rendered EN/DE videos. Each starts at the master's t=0 and spans its full measured duration, including the closing sign-off and approved three-whistle closure. Keep required shared event SFX in the alternate mix; replace the Turkish soundtrack with it rather than layering both or adding a second whistle.
 
 Preserve or intentionally insert silence at the beginning, between clauses and at the end. Do not automatically trim leading/trailing silence or export only the spoken portion. Adapt translated phrasing and natural pauses to the picture. No time-stretch, arbitrary speed-up/slow-down, pitch changes or fabricated word spans. Any move of intact speech across a measured quiet boundary needs recorded cuts/offsets and verified speech preservation. Regenerate a natural take within the user's authorization if translation/pause adaptation cannot fit.
 
-`captions-en.srt` and `captions-es.srt` must follow the **final `youtube-dub` audio timeline**, including intentional silence offsets. Preserve native source timing separately. Derive final word timing from verified edits or transcribe the exact final audio; record `02_audio/<lang>/youtube-dub-alignment-<lang>.json` and `youtube-dub-word-map-<lang>.json`. Bind final audio, mapping/alignment and native-source evidence in the manifest's `youtube_dub_aligned` authority. Matching total duration alone does not establish semantic alignment: check each concept's start/end, key visual events and cumulative drift; retain this separate hash-bound evidence in `08_delivery/semantic-sync.json`. A materially drifting dub stays REVIEW_NEEDED even if its duration gate passes.
+`captions-en.srt` and `captions-de.srt` must follow the **final `youtube-dub` audio timeline**, including intentional silence offsets. Preserve native source timing separately. Derive final word timing from verified edits or transcribe the exact final audio; record `02_audio/<lang>/youtube-dub-alignment-<lang>.json` and `youtube-dub-word-map-<lang>.json`. Bind final audio, mapping/alignment and native-source evidence in the manifest's `youtube_dub_aligned` authority. Matching total duration alone does not establish semantic alignment: check each concept's start/end, key visual events and cumulative drift; retain this separate hash-bound evidence in `08_delivery/semantic-sync.json`. A materially drifting dub stays REVIEW_NEEDED even if its duration gate passes.
 
 Before delivery, run:
 
@@ -168,26 +172,28 @@ Before delivery, run:
 node scripts/bay-referee-delivery-qa.mjs <episode-path> --output
 ```
 
-Retain `08_delivery/qa-report.json`. **`DUB_DURATION_GATE`** uses ffprobe on the actual final TR video and **each of the four final EN/ES WAV/MP3 files**. For every file require `abs(audio_duration - final_video_duration) <= 0.05` seconds. Measure the final encoded MP3 too; a WAV-only duration check is insufficient. Missing files, missing measurements or a difference above 0.05 s fail the gate and block READY. Report semantic/cumulative alignment, SRT authority, audible mix and human listening separately; this numeric gate cannot pass them.
+Retain `08_delivery/qa-report.json`. **`DUB_DURATION_GATE`** uses ffprobe on the actual final TR video and **each of the four final EN/DE WAV/MP3 files**. For every file require `abs(audio_duration - final_video_duration) <= 0.05` seconds. Measure the final encoded MP3 too; a WAV-only duration check is insufficient. Missing files, missing measurements or a difference above 0.05 s fail the gate and block READY. Report semantic/cumulative alignment, SRT authority, audible mix and human listening separately; this numeric gate cannot pass them.
 
 The QA command without `--output` is a read-only stdout check; `--output` writes a fresh fixed `08_delivery/qa-report.json` independently of the previous report. Neither mode generates or repairs media. The report's PASS covers its automated delivery gates, not human listening, same-art/crop judgment or copy quality. Use the finalization order below to bind the stored report without a self-hash loop.
 
 ## Required covers
 
-Every new full-production episode includes **three 1080×1920 covers**: `cover-tr-1080x1920.png`, `cover-en-1080x1920.png` and `cover-es-1080x1920.png`. They use exactly the same background/art, avatar, object positions, layout and colors. Localize only the text; adapt line breaks and typography within the shared text area for natural fit. Do not regenerate or recompose the art separately by language. This replaces the older two-aspect/platform-cover default for new episodes; preserve historical outputs.
+Every new full-production episode includes **three 1080×1920 covers**: `cover-tr-1080x1920.png`, `cover-en-1080x1920.png` and `cover-de-1080x1920.png`. They use exactly the same background/art, avatar, object positions, layout and colors. Localize only the text; adapt line breaks and typography within the shared text area for natural fit. Do not regenerate or recompose the art separately by language. This replaces the older two-aspect/platform-cover default for new episodes; preserve historical outputs.
 
-Follow the deep football-green stadium and real-photography cover direction in [format-and-brand.md](format-and-brand.md). Use the approved type family and keep one clear visual focus. Write an accurate, curiosity-building short title in natural TR/EN/ES, typically 2–6 words; record all three versions in `cover-title.txt`. Do not place a paragraph or fabricated football event on the image. Keep high contrast, clean mobile hierarchy and few purposeful assets. No generic AI poster, tiny explanatory text, unnecessary glow, five competing objects or emoji clutter.
+Follow the deep football-green stadium and real-photography cover direction in [format-and-brand.md](format-and-brand.md). Use the approved type family and keep one clear visual focus. Write an accurate, curiosity-building short title in natural TR/EN/DE, typically 2–6 words; record all three versions in `cover-title.txt`. Do not place a paragraph or fabricated football event on the image. Keep high contrast, clean mobile hierarchy and few purposeful assets. No generic AI poster, tiny explanatory text, unnecessary glow, five competing objects or emoji clutter.
 
 Record localized title text, shared focal object/assets, typography/palette and crop intent in `cover-brief.md`. Critical title, face and focal objects must fit the **centered 1080×1350 region at y=285..1635** within each 1080×1920 image. This is the required safety check, not a promise about every platform's crop. Inspect all three at mobile size and verify the shared-art layout and central crop before delivery. Compose with approved local assets or an authorized image tool when useful; any new common artwork is created once and reused across languages.
 
 ## Required social files
 
+For German, use idiomatic football phrasing and short, readable titles. Check line breaks and German characters (Ä, Ö, Ü, ß) on main and alternate covers and in subtitles. Write the description and topic-specific hashtags directly in German. Include German search phrases in the shared YouTube tags. Verify the content matches the language code even when using a previous episode as a starting point.
+
 | File under `06_social/` | Content |
 |---|---|
-| `title-tr.txt`, `title-en.txt`, `title-es.txt` | Accurate, curiosity-building title in each language's natural search phrasing, preferably around 60 characters or fewer. No misleading clickbait. |
-| `description-tr.txt`, `description-en.txt`, `description-es.txt` | One short description per language, shared across platforms. Make the first 1–2 sentences strong, natural and topic-specific; use relevant keywords in normal prose. Keep descriptions, titles, hashtags and the shared tag list free of research citations, source URLs, archive labels and asset credits in all three languages. |
-| `hashtags-tr.txt`, `hashtags-en.txt`, `hashtags-es.txt` | Usually 5–10 relevant topic/football/rule/history/tactic hashtags suited to that language. No spam list. |
-| `youtube-tags.txt` | One comma-separated, balanced TR + EN + ES list of relevant terms. Use natural language-specific search variants; no stuffing or misleading unrelated terms. |
+| `title-tr.txt`, `title-en.txt`, `title-de.txt` | Accurate, curiosity-building title in each language's natural search phrasing, preferably around 60 characters or fewer. No misleading clickbait. |
+| `description-tr.txt`, `description-en.txt`, `description-de.txt` | One short description per language, shared across platforms. Make the first 1–2 sentences strong, natural and topic-specific; use relevant keywords in normal prose. Keep descriptions, titles, hashtags and the shared tag list free of research citations, source URLs, archive labels and asset credits in all three languages. |
+| `hashtags-tr.txt`, `hashtags-en.txt`, `hashtags-de.txt` | Usually 5–10 relevant topic/football/rule/history/tactic hashtags suited to that language. No spam list. |
+| `youtube-tags.txt` | One comma-separated, balanced TR + EN + DE list of relevant terms. Use natural language-specific search variants; no stuffing or misleading unrelated terms. |
 
 Titles and descriptions should earn curiosity without promising an unsupported event or claim. Adapt search language rather than copying a literal translation or stacking every keyword. Keep descriptions concise, conversational and useful; at most one brief CTA when it serves the episode. Do not create separate Instagram/YouTube descriptions for a language. Factual references belong in `01_script/claims-sources.json` and `07_assets/sources.md`, not public descriptions. Empty scaffolds or template instructions do not count as final copy.
 
@@ -201,7 +207,7 @@ Apply each asset decision to the version where it appears. A local edit can comp
 
 ## Sources, manifest and delivery
 
-`07_assets/sources.md` and the asset manifest retain the source, creator, licence, rights class and permitted use. Record the required credit text in `07_assets/credits.txt` and `rights.attribution`. For every used asset requiring attribution, verify a separate publicly accessible placement allowed by its terms for the intended platforms, including any required links, changes notice and discoverability. For example, use an existing accessible episode credits page linked from a channel profile only if the licence permits that arrangement. Record its URL and verification in `rights.public_credit`. A local credits file records provenance only. If the terms require credit inside the artwork or post text, or a suitable placement cannot be provided, replace the material before public release or deliver the affected edition privately. Keep video, covers, captions, titles, descriptions, hashtags and tags free of added source labels in TR, EN and ES. Preserve genuine embedded marks and keep the mandatory BAY REFEREE watermark.
+`07_assets/sources.md` and the asset manifest retain the source, creator, licence, rights class and permitted use. Record the required credit text in `07_assets/credits.txt` and `rights.attribution`. For every used asset requiring attribution, verify a separate publicly accessible placement allowed by its terms for the intended platforms, including any required links, changes notice and discoverability. For example, use an existing accessible episode credits page linked from a channel profile only if the licence permits that arrangement. Record its URL and verification in `rights.public_credit`. A local credits file records provenance only. If the terms require credit inside the artwork or post text, or a suitable placement cannot be provided, replace the material before public release or deliver the affected edition privately. Keep video, covers, captions, titles, descriptions, hashtags and tags free of added source labels in TR, EN and DE. Preserve genuine embedded marks and keep the mandatory BAY REFEREE watermark.
 
 Use the reusable `manifest.schema.json` in the production template. `08_delivery/manifest.json` records episode, slug, status, generated_at; actual master/audio/SRT/cover/social file records; voice provider/engine/identity; video resolution/fps/measured duration; watermark/sign-off; claim/source counts; QA status and limitations. Planned records retain null hashes and are not evidence of generated media. Before READY, verify files exist, nonempty final text contains no scaffolding, hashes match, and required media passes its actual checks. Schema validation alone does not establish delivery completeness or media quality.
 
@@ -212,11 +218,11 @@ Finalize in two phases:
 
 After phase 1, change only the manifest's final report/QA/status records. If any hashed input changes — including `episode.json`, brief, summaries, SRT, audio, cover or social copy — repeat phase 1 and register the replacement report before the final read-only check. Rewriting a report does not automatically update its manifest hash or promote an episode to READY.
 
-Keep `delivery-summary.txt` readable in about ten seconds: episode, TR master/narration, final EN/ES YouTube dubs, matched SRTs, three covers, three-language social package and PASS/REVIEW_NEEDED. Keep `qa-summary.txt` to **research, voice, timing, captions, motion, SFX, cover, dub, DUB_DURATION_GATE and decode** with PASS/WARNING/FAIL and a short reason for non-PASS. Retain the machine-readable `08_delivery/qa-report.json` with measured duration evidence; setup templates use NOT_RUN, never fake PASS. Detailed frame sequences and other measurements belong in `_work/`.
+Keep `delivery-summary.txt` readable in about ten seconds: episode, TR master/narration, final EN/DE YouTube dubs, matched SRTs, three covers, three-language social package and PASS/REVIEW_NEEDED. Keep `qa-summary.txt` to **research, voice, timing, captions, motion, SFX, cover, dub, DUB_DURATION_GATE and decode** with PASS/WARNING/FAIL and a short reason for non-PASS. Retain the machine-readable `08_delivery/qa-report.json` with measured duration evidence; setup templates use NOT_RUN, never fake PASS. Detailed frame sequences and other measurements belong in `_work/`.
 
 ## Internal QA and review policy
 
-**Normal successful daily production creates no review website and opens no review server.** Do not create a dashboard merely to demonstrate that QA occurred. Still inspect research, final voice/timing, motion plan and real 1× playback, actual caption/host geometry, all added overlay strings and rendered frames for source or archive stamps, SFX event audit and audible final mix, complete decode, DUB_DURATION_GATE plus semantic/cumulative EN/ES alignment, and all three covers' shared artwork/dimensions/mobile readability/crop. Use internal frame sequences, scripts, direct media playback and concise evidence records. Do not weaken quality checks because the delivery is concise, and do not claim listening if audio was not auditioned.
+**Normal successful daily production creates no review website and opens no review server.** Do not create a dashboard merely to demonstrate that QA occurred. Still inspect research, final voice/timing, motion plan and real 1× playback, actual caption/host geometry, all added overlay strings and rendered frames for source or archive stamps, SFX event audit and audible final mix, complete decode, DUB_DURATION_GATE plus semantic/cumulative EN/DE alignment, and all three covers' shared artwork/dimensions/mobile readability/crop. Use internal frame sequences, scripts, direct media playback and concise evidence records. Do not weaken quality checks because the delivery is concise, and do not claim listening if audio was not auditioned.
 
 During 1× playback, check that the opening image earns the viewer question, the evidence lines up with the narration, the crop retains the action and the payoff resolves the opening before the sign-off. Listen for clear speech and intentional use of music, silence and archive sound. Record any issue affecting the story in the existing QA evidence.
 

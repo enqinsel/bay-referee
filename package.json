@@ -33,7 +33,7 @@
     "smoke": "node scripts/smoke.mjs",
     "setup:bay-referee": "node scripts/setup-bay-referee.mjs",
     "smoke:portable": "node scripts/portable-smoke.mjs",
-    "test:portable": "node --test tests/portable-repository.test.mjs tests/portable-skill-sync.test.mjs tests/test-portable-production.mjs tests/bay-referee-new-episode.test.mjs tests/bay-referee-delivery-qa.test.mjs",
+    "test:portable": "node --test tests/bay-referee-voice.test.mjs tests/portable-repository.test.mjs tests/portable-skill-sync.test.mjs tests/test-portable-production.mjs tests/bay-referee-new-episode.test.mjs tests/bay-referee-delivery-qa.test.mjs",
     "qa:bay-referee": "node scripts/bay-referee-delivery-qa.mjs",
     "portable:manifest": "python3 scripts/portable-repo-manifest.py",
     "portable:export": "python3 scripts/portable-repo-export.py"

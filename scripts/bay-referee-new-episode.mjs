@@ -134,7 +134,7 @@ async function loadPlan(projectRoot, tokens) {
     claimsCompletion(item));
   if (manifest.schema_version !== 2 || manifest.status !== 'SCAFFOLD' || claimsCompletion(manifest) ||
       manifest.generated_at !== null || manifest.video.duration_seconds !== null ||
-      ['en', 'es'].some(language => Object.values(manifest.audio_packages[language].duration_seconds).some(value => value !== null) || manifest.audio_packages[language].timeline.padding_seconds !== null) ||
+      ['en', 'de'].some(language => Object.values(manifest.audio_packages[language].duration_seconds).some(value => value !== null) || manifest.audio_packages[language].timeline.padding_seconds !== null) ||
       Object.values(manifest.caption_timing).some(timing => timing.authority.audio_sha256 !== null) ||
       Object.values(manifest.files).some(file => file.status !== 'PLANNED' || file.sha256 !== null || file.bytes !== null || file.generated_at !== null)) {
     fail('INVALID_TEMPLATE', 'A new scaffold cannot claim generated media, timing, or completed QA.');
@@ -143,7 +143,7 @@ async function loadPlan(projectRoot, tokens) {
   if (!semanticFile) fail('INVALID_TEMPLATE', 'The unanswered semantic review scaffold is required.');
   const semantic = JSON.parse(semanticFile.content);
   if (semantic.schema_version !== 1 || semantic.master_sha256 !== null ||
-      ['en', 'es'].some(language => semantic.languages?.[language]?.status !== 'NOT_RUN' ||
+      ['en', 'de'].some(language => semantic.languages?.[language]?.status !== 'NOT_RUN' ||
         Object.entries(semantic.languages[language]).some(([key, value]) => value !== (key === 'status' ? 'NOT_RUN' : null)))) {
     fail('INVALID_TEMPLATE', 'A new scaffold cannot contain semantic review claims or evidence hashes.');
   }

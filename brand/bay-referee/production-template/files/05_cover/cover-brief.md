@@ -9,14 +9,14 @@ Durum: NOT_STARTED. Bu şablon kapak veya başlık üretmez.
 - Avatarın anlamlı görevi (gerekiyorsa):
 - Türkçe başlık (2–6 kelime; cover-title.txt içinde TR):
 - Doğal İngilizce başlık (cover-title.txt içinde EN):
-- Doğal İspanyolca başlık (cover-title.txt içinde ES):
+- Doğal Almanca başlık (cover-title.txt içinde DE):
 - Kaynak ve asset gereksinimleri:
 
 ## Zorunlu çıktılar
 
 - cover-tr-1080x1920.png — 1080×1920
 - cover-en-1080x1920.png — 1080×1920
-- cover-es-1080x1920.png — 1080×1920
+- cover-de-1080x1920.png — 1080×1920
 
 Üç kapak aynı görsel, avatar, nesne, renk ve yerleşimi kullanır; yalnız başlık
 metninin dili değişir. Yerelleştirme anlamı korur, mekanik çeviri veya farklı

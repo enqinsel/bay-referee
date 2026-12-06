@@ -26,7 +26,7 @@
       "additionalProperties": false,
       "required": [
         "en",
-        "es"
+        "de"
       ],
       "properties": {
         "en": {
@@ -158,7 +158,7 @@
             }
           ]
         },
-        "es": {
+        "de": {
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -324,7 +324,7 @@
         "properties": {
           "languages": {
             "properties": {
-              "es": {
+              "de": {
                 "properties": {
                   "status": {
                     "const": "PASS"

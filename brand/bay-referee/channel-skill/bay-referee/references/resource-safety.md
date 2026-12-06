@@ -2,7 +2,7 @@
 
 This is a permanent production rule on this Mac, across all Codex sessions and
 repository checkouts using the same OS account. Run **one heavy job at a time**.
-TR, EN and ES Whisper runs are sequential. FFmpeg decoding/encoding/mixing,
+TR, EN and DE Whisper runs are sequential. FFmpeg decoding/encoding/mixing,
 video rendering, Whisper/model inference and other memory-intensive processing
 must not overlap as independent jobs. Finish one stage before starting the next;
 never hide parallel heavy subprocesses inside one locked orchestration script.

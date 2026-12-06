@@ -1,6 +1,6 @@
 ---
 name: bay-referee
-description: Select, script, produce and review BAY REFEREE football explainers and archive-led documentaries. Use for the channel’s editorial strategy, performance reviews, established multilingual production and skill maintenance.
+description: Select, script, produce and review BAY REFEREE football explainers and archive-led documentaries. Use for the channel’s editorial strategy, performance reviews, Turkish, English and German production and skill maintenance.
 ---
 
 # BAY REFEREE
@@ -35,16 +35,24 @@ Assess editorial commentary in the context of the actual excerpt, jurisdiction a
 
 An unresolved publication right alone does not stop authorized narration, dubbing, editing, rendering or QA. Deliver a cut containing REVIEW material privately with `REVIEW_NEEDED` and a short release note naming what needs clearance or replacement. Public release requires APPROVED uses throughout and the user’s publication authorization. Reuse the source record across episodes and recheck only changed files, terms or uses. Skip routine licence quotes, price searches, feasibility reports and repeated requests for the user’s licensed files.
 
+## Narration privacy and authorization
+
+For every language use the [offline voice check](references/voice-and-dubbing.md#offline-cost-and-real-generation). Count characters and words locally. Never transmit narration for pricing, including via `estimate_audio_cost`, `generate_audio(get_cost:true)` or any equivalent. Unknown rates stay UNKNOWN. Only real generation may send the script to Higgsfield, after explicit transfer and applicable charge approval. Respect automated review. On denial or uncertain submission stop, retain evidence, leave TTS_PENDING and continue independent work. Never retry automatically.
+
+## Languages for new episodes
+
+Use **TR / EN / DE** throughout every new production. Turkish is the canonical master, English and German are the two dubs. Use `de` for German scripts, Engin voice requests, Whisper, alignment, word maps, SRT, covers and all social and QA files. Localize alternate covers too. Write German titles, descriptions, hashtags and YouTube search terms for German-speaking football fans. Keep prior deliveries in their original languages. Never relabel an old recording or reuse its timestamps or voice approval for German.
+
 ## Locked decisions
 
 - Channel: **BAY REFEREE**. Surprising, dramatic, forgotten and current football stories, alongside rule explanations, comparisons and tactics. Social-first short form for a broad football audience, with documentary care and room for light wit.
 - Base: **Football Production Kit V1.1** and its approved Football Comparison world. One Turkish visual master; green field/tactics, active user-derived referee host, restrained editorial text and semantic emphasis.
 - Voice: **Engin custom voice → Higgsfield → ElevenLabs v4**, stability `0.50`, similarity boost `0.75`. Voice ID and current status: `voice/decision.json`. No automatic fallback to rejected MiniMax or Chatterbox takes.
-- **Mac mini M4 / 16 GB safety:** one local heavy job at a time across Codex sessions/checkouts. TR/EN/ES Whisper, FFmpeg, rendering and other memory-heavy work must run sequentially under the shared process lock. Never delete a live lock. Preserve Whisper medium, 1080×1920 30 FPS, all audio/output settings and QA. Read [resource-safety.md](references/resource-safety.md) before heavy work.
-- Timing: **Whisper segment + word timestamps** from the exact final take. Turkish timing drives Turkish visuals; English and Spanish timings belong to their own dub packages.
+- **Mac mini M4 / 16 GB safety:** one local heavy job at a time across Codex sessions/checkouts. TR/EN/DE Whisper, FFmpeg, rendering and other memory-heavy work must run sequentially under the shared process lock. Never delete a live lock. Preserve Whisper medium, 1080×1920 30 FPS, all audio/output settings and QA. Read [resource-safety.md](references/resource-safety.md) before heavy work.
+- Timing: **Whisper segment + word timestamps** from the exact final take. Turkish timing drives Turkish visuals; English and German timings belong to their own dub packages.
 - Motion: **V1.1 visible choreography is the approved production reference**. Design motion in the storyboard from final voice and semantic beats. V1.2 contributes optional reusable physical principles, not its full choreography or fixed timing recipes; see [motion-grammar.md](references/motion-grammar.md). Motion Lab is closed; keep the VAR/SAOT master as a read-only reference.
-- Languages: Turkish master with **Turkish burned-in captions**; natural global English and broad/LatAm Spanish **final YouTube dubs spanning the full master, including closure**. Preserve natural-source narration separately. Final TR/EN/ES SRTs follow their declared final audio. Do not redesign EN/ES videos or change the master captions by default.
-- Multilingual delivery: three `1080×1920` covers with the same art/layout and translated text; TR/EN/ES titles, shared-platform descriptions and hashtags, plus one balanced multilingual YouTube tag list. Keep added source labels, archive stamps, photographer/provider names, citations and licence text off video frames, covers, captions and all public social copy. Preserve original embedded identifiers. A story date, location or attributed quote may serve the narration. Use a separate permitted public surface for mandatory credit, or replace the material before release. Exact paths and gates: [production-mode.md](references/production-mode.md).
+- Languages: Turkish master with **Turkish burned-in captions**; natural global English and Standard German **final YouTube dubs spanning the full master, including closure**. Preserve natural-source narration separately. Final TR/EN/DE SRTs follow their declared final audio. Do not redesign EN/DE videos or change the master captions by default.
+- Multilingual delivery: three `1080×1920` covers with the same art/layout and translated text; TR/EN/DE titles, shared-platform descriptions and hashtags, plus one balanced multilingual YouTube tag list. Keep added source labels, archive stamps, photographer/provider names, citations and licence text off video frames, covers, captions and all public social copy. Preserve original embedded identifiers. A story date, location or attributed quote may serve the narration. Use a separate permitted public surface for mandatory credit, or replace the material before release. Exact paths and gates: [production-mode.md](references/production-mode.md).
 - Covers use a deep football-green stadium atmosphere, naturally integrated real photography and sports editorial typography. Keep the picture free of decorative bars and technical or source text. See [format-and-brand.md](references/format-and-brand.md).
 - The approved mascot is the usual on-screen narrator. Coordinate visible speech, eyes, head, torso and purposeful gestures with the final Turkish voice. Scale and place the host around the action and captions. Hide the mascot during beats where unobstructed footage or a wordless moment carries the story.
 - Identity: the approved user-based avatar in neutral referee clothing. No copied federation, league, club or sponsor marks. Mascot head is the brand icon; `BAY REFEREE` is the wordmark and persistent quiet watermark.

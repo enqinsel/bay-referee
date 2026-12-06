@@ -22,7 +22,7 @@ iddiası ölçümün yerine geçmez. Süre toleransı ±0,05 s, başlangıç t=0
 dahil tam master kapsamı. Sessizlik korunabilir/eklenebilir; otomatik kırpma, hız
 değiştirme veya time-stretch yasaktır. Anlam, cümle sırası, biriken senkron
 ve kapanış ayrıca incelenir; hash-bound kanıt semantic-sync.json içindedir.
-Final EN/ES SRT authority'si final youtube-dub WAV ve hizalanmış word-map'tir.
+Final EN/DE SRT authority'si final youtube-dub WAV ve hizalanmış word-map'tir.
 
 cover: Üç dilde aynı görsel/yerleşim, yalnız metin değişikliği; her dilin
 1080×1920 ve merkez 1080×1350 (y=285–1635) crop incelemesi gerekir.

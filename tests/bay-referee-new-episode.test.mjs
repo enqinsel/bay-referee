@@ -45,13 +45,17 @@ test('actual production template scaffolds exactly the declared blank contract, 
   const output = await walk(result.directory);
   assert.deepEqual(Object.keys(output).sort(), [...layout.directories.map(item => item + '/'), ...layout.files.map(item => item.path.replaceAll('{{slug}}', result.slug))].sort());
   assert.equal(output['01_script/script-tr.txt'], '');
-  for (const language of ['tr', 'en', 'es']) {
+  for (const language of ['tr', 'en', 'de']) {
     for (const kind of ['title', 'description', 'hashtags']) assert.equal(output[`06_social/${kind}-${language}.txt`], '');
   }
   for (const oldFile of ['instagram-caption', 'youtube-description', 'youtube-title', 'hashtags']) assert.equal(output[`06_social/${oldFile}.txt`], undefined);
   assert(!Object.keys(output).some(item => /\.(mp4|mp3|wav|png|srt)$/.test(item) || /(?:whisper|word-map)-/.test(item)));
   const episode = JSON.parse(output['00_brief/episode.json']);
   const manifest = JSON.parse(output['08_delivery/manifest.json']);
+  assert.deepEqual(episode.languages, {master:'tr', alternate_narration:['en','de']});
+  assert.equal(output['01_script/script-de.txt'], '');
+  assert.equal(output['02_audio/es/'], undefined);
+  assert.doesNotMatch(JSON.stringify(manifest), /(?:^|[\W_])es(?:[\W_]|$)/);
   assert.equal(episode.slug, result.slug);
   assert.equal(manifest.slug, result.slug);
   assert.equal(manifest.schema_version, 2);
@@ -62,7 +66,7 @@ test('actual production template scaffolds exactly the declared blank contract, 
   const semantic = JSON.parse(output['08_delivery/semantic-sync.json']);
   assert.equal(semantic.master_sha256, null);
   assert(Object.values(semantic.languages).every(review => review.status === 'NOT_RUN' && review.meaning_preserved === null && review.reviewed_by === null));
-  for (const language of ['en', 'es']) {
+  for (const language of ['en', 'de']) {
     assert.equal(manifest.audio_packages[language].kind, 'youtube_dub');
     for (const format of ['wav', 'mp3']) {
       assert.equal(manifest.files[`youtube_dub_${language}_${format}`].path, `02_audio/${language}/youtube-dub-${language}.${format}`);
@@ -71,7 +75,7 @@ test('actual production template scaffolds exactly the declared blank contract, 
     assert.equal(manifest.caption_timing[language].authority.audio_path, `02_audio/${language}/youtube-dub-${language}.wav`);
     assert.notEqual(manifest.caption_timing[language].authority.word_map_path, manifest.audio_packages[language].native.word_map_path);
   }
-  for (const language of ['tr', 'en', 'es']) assert.equal(manifest.files[`cover_${language}`].path, `05_cover/cover-${language}-1080x1920.png`);
+  for (const language of ['tr', 'en', 'de']) assert.equal(manifest.files[`cover_${language}`].path, `05_cover/cover-${language}-1080x1920.png`);
   assert(!['cover_reels', 'cover_youtube', 'instagram_caption', 'youtube_title', 'youtube_description', 'hashtags'].some(key => key in manifest.files));
   assert.equal(JSON.stringify(output).includes('{{'), false);
 });
@@ -184,19 +188,19 @@ test('invalid version or completion claims in a template fail before writing any
       await fs.writeFile(layoutPath, JSON.stringify(layout));
     } else if (mutation === 'missing-social-scaffold') {
       const layout = JSON.parse(await fs.readFile(layoutPath, 'utf8'));
-      layout.files = layout.files.filter(file => file.path !== '06_social/title-es.txt');
+      layout.files = layout.files.filter(file => file.path !== '06_social/title-de.txt');
       await fs.writeFile(layoutPath, JSON.stringify(layout));
     } else if (mutation === 'fake-semantic-review') {
       const semanticPath = path.join(base, 'files/08_delivery/semantic-sync.json');
       const semantic = JSON.parse(await fs.readFile(semanticPath, 'utf8'));
-      semantic.languages.es.meaning_preserved = true;
+      semantic.languages.de.meaning_preserved = true;
       await fs.writeFile(semanticPath, JSON.stringify(semantic));
     } else if (mutation === 'old-manifest') manifest.schema_version = 1;
-    else if (mutation === 'missing-dub') delete manifest.files.youtube_dub_es_mp3;
+    else if (mutation === 'missing-dub') delete manifest.files.youtube_dub_de_mp3;
     else if (mutation === 'missing-cover') delete manifest.files.cover_en;
     else if (mutation === 'fake-gate') manifest.audio_packages.en.qa.DUB_DURATION_GATE = 'PASS';
     else if (mutation === 'fake-generated') manifest.files.cover_tr.status = 'GENERATED';
-    else if (mutation === 'fake-duration') manifest.audio_packages.es.duration_seconds.wav = 60;
+    else if (mutation === 'fake-duration') manifest.audio_packages.de.duration_seconds.wav = 60;
     await fs.writeFile(manifestPath, JSON.stringify(manifest));
     await assert.rejects(initializeEpisode({projectRoot: root, slug: 'safe-slug', createdAt}), {code: 'INVALID_TEMPLATE'}, mutation);
     await absent(path.join(root, 'videolar'));
@@ -241,8 +245,8 @@ test('READY schema requires every language and final format, metadata and all ve
   const validate = await manifestValidator();
   const ready = await readyManifest();
   assert.equal(validate(ready), true, JSON.stringify(validate.errors));
-  const requiredVariants = ['youtube_dub_en_wav', 'youtube_dub_en_mp3', 'youtube_dub_es_wav', 'youtube_dub_es_mp3', 'alignment_en', 'alignment_es', 'aligned_word_map_en', 'aligned_word_map_es', 'semantic_sync', 'qa_report', 'youtube_tags'];
-  for (const language of ['tr', 'en', 'es']) requiredVariants.push(`cover_${language}`, `title_${language}`, `description_${language}`, `hashtags_${language}`);
+  const requiredVariants = ['youtube_dub_en_wav', 'youtube_dub_en_mp3', 'youtube_dub_de_wav', 'youtube_dub_de_mp3', 'alignment_en', 'alignment_de', 'aligned_word_map_en', 'aligned_word_map_de', 'semantic_sync', 'qa_report', 'youtube_tags'];
+  for (const language of ['tr', 'en', 'de']) requiredVariants.push(`cover_${language}`, `title_${language}`, `description_${language}`, `hashtags_${language}`);
   for (const key of requiredVariants) {
     const missing = structuredClone(ready);
     delete missing.files[key];
@@ -258,7 +262,7 @@ test('READY schema requires every language and final format, metadata and all ve
       assert.equal(validate(invalid), false, `${gate}:${state} cannot be READY`);
     }
   }
-  for (const language of ['en', 'es']) {
+  for (const language of ['en', 'de']) {
     for (const change of [
       m => { m.audio_packages[language].duration_seconds.mp3 = null; },
       m => { m.audio_packages[language].qa.DUB_DURATION_GATE = 'FAIL'; },

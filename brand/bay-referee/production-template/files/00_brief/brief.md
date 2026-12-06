@@ -26,25 +26,25 @@ Yerel kurguda yayın hakkı belirsiz kalan kullanımları kısa teslim notuna ya
 
 ## Üretim kapsamı
 
-Bir Türkçe görsel master; EN ve ES için YouTube'a yüklenecek final WAV ve MP3
+Bir Türkçe görsel master; EN ve DE için YouTube'a yüklenecek final WAV ve MP3
 dublajları. Her final dublaj t=0'dan kapanış dahil master sonuna kadar uzanır;
 gerçek dosya süresi master süresinden en fazla ±0,05 saniye ayrılabilir.
 Sessizlik korunabilir veya eklenebilir; otomatik kırpma, hız değiştirme ve
 time-stretch yapılamaz. Anlam, cümle sırası ve bölüm boyunca biriken senkron
 ayrıca dinlenerek doğrulanır; sürenin eşit olması tek başına yeterli değildir.
 
-Doğal EN/ES anlatım kayıtları, raw Whisper ve native word-map iç kaynak olarak
-saklanır. Final `captions-en/es.srt`, `youtube-dub-en/es.wav` ve ona ait
-`youtube-dub-word-map-en/es.json` zaman çizgisini izler. Hizalama kanıtı
-`youtube-dub-alignment-en/es.json` içinde tutulur; native zamanlar final
+Doğal EN/DE anlatım kayıtları, raw Whisper ve native word-map iç kaynak olarak
+saklanır. Final `captions-en/de.srt`, `youtube-dub-en/de.wav` ve ona ait
+`youtube-dub-word-map-en/de.json` zaman çizgisini izler. Hizalama kanıtı
+`youtube-dub-alignment-en/de.json` içinde tutulur; native zamanlar final
 yüklenecek SRT authority'si diye etiketlenmez.
 
-TR/EN/ES için aynı görsel ve yerleşimden üç adet 1080×1920 kapak; yalnız
+TR/EN/DE için aynı görsel ve yerleşimden üç adet 1080×1920 kapak; yalnız
 başlık dili değişir. Her kapakta başlık, yüz ve ana nesne merkezdeki
 1080×1350 güvenli alanın (y=285–1635) içinde kalır.
 
-Her dil için `06_social/title-{tr,en,es}.txt`, `description-{tr,en,es}.txt`
-ve `hashtags-{tr,en,es}.txt`; ayrıca tek çok dilli `youtube-tags.txt`.
+Her dil için `06_social/title-{tr,en,de}.txt`, `description-{tr,en,de}.txt`
+ve `hashtags-{tr,en,de}.txt`; ayrıca tek çok dilli `youtube-tags.txt`.
 Her dilin tek açıklaması Instagram ve YouTube'da ortak kullanılır. Güçlü
 bir açılış, doğal anahtar kelimeler ve ana dilde akıcı anlatım gerekir;
 anahtar kelime yığma veya yanıltıcı vaat kullanılmaz. Public açıklamaya
@@ -57,7 +57,7 @@ bütünlüğü kapıları PASS olmalıdır; boş şablon başarı kanıtı sayı
 
 ## Mac mini M4 / 16 GB — zorunlu işlem güvenliği
 
-Whisper TR → EN → ES sırayla çalışır. FFmpeg, video render, Whisper ve diğer
+Whisper TR → EN → DE sırayla çalışır. FFmpeg, video render, Whisper ve diğer
 bellek yoğun işler aynı Mac'teki farklı Codex oturumlarında da paralel
 başlatılmaz. Her ağır komutu proje kökünden ortak kilitle başlat:
 `python3 scripts/heavy-job.py --label <aşama> -- <komut> <argümanlar>`.

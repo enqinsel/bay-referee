@@ -10,7 +10,7 @@ Begin each new episode with [MEDIA-FIRST PRODUCTION](../channel-skill/bay-refere
 ## Mandatory Mac mini M4 / 16 GB safety
 
 One heavy local job at a time, shared across all Codex sessions/checkouts on
-this OS account. Run Whisper TR, EN and ES sequentially; never overlap them
+this OS account. Run Whisper TR, EN and DE sequentially; never overlap them
 with FFmpeg, rendering or another memory-intensive job. Before a custom heavy
 stage use `python3 scripts/heavy-job.py --label <stage> -- <command> <args>`.
 The OS-wide `/private/tmp/bay-referee-heavy-<uid>.lock` is a persistent flock
@@ -29,10 +29,10 @@ Full behavior: maintained skill `references/resource-safety.md`.
 | --- | --- |
 | Turkish visual master | `03_video/<slug>-bay-referee-tr.mp4` |
 | English upload dub | `02_audio/en/youtube-dub-en.wav`, `youtube-dub-en.mp3` |
-| Spanish upload dub | `02_audio/es/youtube-dub-es.wav`, `youtube-dub-es.mp3` |
-| Language captions | `04_captions/captions-tr.srt`, `captions-en.srt`, `captions-es.srt` |
-| Covers | `05_cover/cover-tr-1080x1920.png`, `cover-en-1080x1920.png`, `cover-es-1080x1920.png` |
-| Social text | `06_social/title-{tr,en,es}.txt`, `description-{tr,en,es}.txt`, `hashtags-{tr,en,es}.txt`, one multilingual `youtube-tags.txt` |
+| German upload dub | `02_audio/de/youtube-dub-de.wav`, `youtube-dub-de.mp3` |
+| Language captions | `04_captions/captions-tr.srt`, `captions-en.srt`, `captions-de.srt` |
+| Covers | `05_cover/cover-tr-1080x1920.png`, `cover-en-1080x1920.png`, `cover-de-1080x1920.png` |
+| Social text | `06_social/title-{tr,en,de}.txt`, `description-{tr,en,de}.txt`, `hashtags-{tr,en,de}.txt`, one multilingual `youtube-tags.txt` |
 
 Both formats of both final dubs begin at t=0 and span the full final master,
 including its closure, within ±0.05 seconds. Measure the actual master and each
@@ -42,8 +42,8 @@ silence, speed change or time stretching is allowed. Deliberate edits at quiet
 boundaries and adapted pauses require verified speech preservation and updated
 timing. Equal durations do not establish semantic or cumulative synchronization.
 
-Retain `narration-{en,es}.wav/.mp3`, `whisper-{en,es}.json` and
-`word-map-{en,es}.json` as **internal native source material**. The final upload
+Retain `narration-{en,de}.wav/.mp3`, `whisper-{en,de}.json` and
+`word-map-{en,de}.json` as **internal native source material**. The final upload
 SRT authority is the exact final `youtube-dub-<lang>.wav` plus
 `youtube-dub-word-map-<lang>.json`, with `youtube-dub-alignment-<lang>.json`
 documenting the transformation and its hashes. Never overwrite raw native
@@ -55,7 +55,7 @@ continue to follow the final native Turkish narration.
 Use the deep football-green stadium palette and integrate actual player photography with matched light and natural edges. All three covers use the same artwork and layout; only the localized title
 changes. Keep the title, face and focal object completely inside the central
 1080×1350 area at y=285–1635. Inspect this crop for every language. Record the
-three approved native titles in `05_cover/cover-title.txt` using TR/EN/ES labels.
+three approved native titles in `05_cover/cover-title.txt` using TR/EN/DE labels.
 
 Each language has one public description shared by Instagram and YouTube.
 Use a strong opening, natural topic keywords and fluent native phrasing. Avoid
@@ -73,7 +73,7 @@ The following hash-bound input evidence is required before delivery QA:
   `full_master_including_closure: true`, `time_stretched: false`,
   `speed_factor: 1`, `auto_trimmed: false`,
   `silence_policy: preserve_or_insert`, and reviewed `status: PASS`.
-- `08_delivery/semantic-sync.json` records the master hash and, for EN and ES,
+- `08_delivery/semantic-sync.json` records the master hash and, for EN and DE,
   both final audio hashes, `meaning_preserved`, `clause_order_preserved`,
   `cumulative_sync_reviewed`, `closure_covered`, `status`, `reviewed_by` and
   `reviewed_at`. Only an actual review may set these claims true/PASS.

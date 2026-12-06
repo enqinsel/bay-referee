@@ -11,7 +11,8 @@ import sharp from 'sharp';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const DUB_DURATION_TOLERANCE_SECONDS = 0.05;
-const LANGUAGES = ['en', 'es'];
+const CURRENT_DUBS = ['en', 'de'];
+const LEGACY_DUBS = ['en', 'es'];
 const SHA = /^[a-f0-9]{64}$/;
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const dateTime = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));
@@ -116,15 +117,15 @@ export function probeMedia(filename, {ffprobePath, run = spawnSync} = {}) {
   return audioPresentation(metadata, decoded, path.extname(filename));
 }
 
-export function minimumFiles(slug) {
+export function minimumFiles(slug, dubs = CURRENT_DUBS) {
   const files = {asset_manifest: '07_assets/asset-manifest.json', master_tr: `03_video/${slug}-bay-referee-tr.mp4`, youtube_tags: '06_social/youtube-tags.txt', semantic_sync: '08_delivery/semantic-sync.json'};
-  for (const lang of ['tr', ...LANGUAGES]) {
+  for (const lang of ['tr', ...dubs]) {
     files[`script_${lang}`] = `01_script/script-${lang}.txt`;
     files[`captions_${lang}`] = `04_captions/captions-${lang}.srt`;
     files[`cover_${lang}`] = `05_cover/cover-${lang}-1080x1920.png`;
     for (const kind of ['title', 'description', 'hashtags']) files[`${kind}_${lang}`] = `06_social/${kind}-${lang}.txt`;
   }
-  for (const lang of LANGUAGES) {
+  for (const lang of dubs) {
     for (const ext of ['wav', 'mp3']) files[`youtube_dub_${lang}_${ext}`] = `02_audio/${lang}/youtube-dub-${lang}.${ext}`;
     files[`alignment_${lang}`] = `02_audio/${lang}/youtube-dub-alignment-${lang}.json`;
     files[`aligned_word_map_${lang}`] = `02_audio/${lang}/youtube-dub-word-map-${lang}.json`;
@@ -136,12 +137,12 @@ export function minimumFiles(slug) {
 // can be part of the story, so a bare organisation name is not a violation.
 function hasSourceLabel(value) {
   const text = value.normalize('NFC').replaceAll('İ', 'i');
-  const sourceUrl = /(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|org|net|edu|gov|io|co|tv|be)(?:\b|\/)/i;
-  const creditHeading = /(?:^|[\n|•·])\s*(?:#{1,6}\s*)?(?:source[s]?|references?|kaynak(?:lar|ça)?|fuentes?|referencias?|credits?|créditos?|kapak fotoğrafları|cover photography|fotografías de portada|görsel kaynağı|görüntü(?:ler)?|fotoğrafçı|photographer|fotógraf[oa])\s*(?:[:|•·–—]|$)/imu;
-  const archiveStamp = /(?:^|[\n|•·])\s*[#\[]?(?:arşiv(?: görüntüsü| fotoğrafı)?|archive(?: footage| photo)?|archivo|imagen de archivo|imágenes de archivo)\s*(?:[\]:|•·–—-]|$)/imu;
+  const sourceUrl = /(?:https?:\/\/|www\.)\S+|\b(?:[a-z0-9-]+\.)+(?:com|org|net|edu|gov|io|co|tv|be|de|at|ch)(?:\b|\/)/i;
+  const creditHeading = /(?:^|[\n|•·])\s*(?:#{1,6}\s*)?(?:source[s]?|references?|kaynak(?:lar|ça)?|quellen?|bildquellen?|bildnachweis(?:e)?|videomaterial|fotos?|fotograf(?:in)?|(?:bild|foto) von|fuentes?|referencias?|credits?|créditos?|kapak fotoğrafları|cover photography|fotografías de portada|görsel kaynağı|görüntü(?:ler)?|fotoğrafçı|photographer|fotógraf[oa])\s*(?:[:|•·–—]|$)/imu;
+  const archiveStamp = /(?:^|[\n|•·])\s*[#\[]?(?:arşiv(?: görüntüsü| fotoğrafı)?|archive(?: footage| photo)?|archiv(?:material|bild|foto|aufnahmen?)?|archivo|imagen de archivo|imágenes de archivo)\s*(?:[\]:|•·–—-]|$)/imu;
   const datedArchive = /(?:^|[\n|•·])\s*(?:\d{1,2}\s+)?(?:\p{L}+\s+)?(?:19|20)\d{2}\s+arşivi\s*(?:$|[|•·])/imu;
   const attribution = /(?:\b(?:photo(?:graphy)?\s+(?:by|credit)|images? courtesy of|footage courtesy of|courtesy of|crédito(?:s)? de (?:foto|imagen)|foto(?:ğraf)?\s*:)|(?:^|\s)©\s*\S|\bCC[ -]BY(?:[ -]SA)?\s+\d)/iu;
-  const sourceTag = /(?:^|\s)#(?:gettyimages|wikimediacommons|fotocredito|photocredit|arsivgoruntusu|arşivgörüntüsü|archivefootage|imagendearchivo)(?=\s|$)/iu;
+  const sourceTag = /(?:^|\s)#(?:gettyimages|wikimediacommons|fotocredito|photocredit|bildquelle|bildnachweis|archivmaterial|archivaufnahme|arsivgoruntusu|arşivgörüntüsü|archivefootage|imagendearchivo)(?=\s|$)/iu;
   const sourceByline = /^\s*(?:Getty Images|Wikimedia Commons|WikiPortraits|AP Photo)\s*(?:$|[|•·/])/imu;
   return datedArchive.test(text) || sourceTag.test(text) || sourceByline.test(text) || sourceUrl.test(text) || creditHeading.test(text) || archiveStamp.test(text) || attribution.test(text);
 }
@@ -184,13 +185,22 @@ export async function evaluateDelivery(episodePath, {probe = probeMedia, now = (
   const checks = Object.fromEntries(['DUB_DURATION_GATE', 'TIMELINE_GATE', 'AUDIO_POLICY_GATE', 'SEMANTIC_GATE', 'REQUIRED_FILES_GATE', 'FILE_INTEGRITY_GATE'].map(name => [name, gate()]));
   const report = {schema_version: 1, scope: 'automated_delivery_gates_only', status: 'FAIL', checked_at: now(), episode_path: path.resolve(episodePath), checks, media: {}, limitations: ['Automated PASS is not a human audition, artwork approval or publication readiness decision.', 'Semantic meaning, cumulative visual sync, closure content and silence/speed policy require separate hash-bound review evidence; duration equality does not establish them.']};
   const errors = name => checks[name].errors;
-  let root, manifest, validateAssets;
+  let root, manifest, validateAssets, dubs;
   try {
     const stat = await fs.lstat(report.episode_path);
     demand(stat.isDirectory() && !stat.isSymbolicLink(), 'Episode path must be a real directory.');
     root = await fs.realpath(report.episode_path);
     manifest = JSON.parse((await safeFile(root, '08_delivery/manifest.json')).content.toString('utf8'));
-    const schema = JSON.parse(await fs.readFile(path.join(ROOT, 'brand/bay-referee/production-template/manifest.schema.json'), 'utf8'));
+    const episode = JSON.parse((await safeFile(root, '00_brief/episode.json')).content.toString('utf8'));
+    const alternates = episode.languages?.alternate_narration;
+    const matches = list => Array.isArray(alternates) && alternates.length === list.length && list.every((lang, i) => alternates[i] === lang);
+    // Older v2 deliveries used the same schema with Spanish keys and paths.
+    // Never infer that profile from a missing German file or an ES file alone.
+    const legacy = matches(LEGACY_DUBS) && manifest.audio_packages?.es && !manifest.audio_packages.de && manifest.files?.script_es;
+    dubs = legacy ? LEGACY_DUBS : CURRENT_DUBS;
+    demand(episode.languages?.master === 'tr' && matches(dubs), 'Episode language profile must match the delivery (TR/EN/DE for new episodes).');
+    const schemaText = await fs.readFile(path.join(ROOT, 'brand/bay-referee/production-template/manifest.schema.json'), 'utf8');
+    const schema = JSON.parse(legacy ? schemaText.replace(/(?<=["/_-])de(?=["/_.-])/g, 'es') : schemaText);
     const ajv = new Ajv2020({allErrors: true, strict: false});
     ajv.addFormat('date-time', dateTime);
     const assetSchema = JSON.parse(await fs.readFile(path.join(ROOT, 'brand/bay-referee/production-template/asset-manifest.schema.json'), 'utf8'));
@@ -202,7 +212,7 @@ export async function evaluateDelivery(episodePath, {probe = probeMedia, now = (
     for (const check of Object.values(checks)) { check.status = 'FAIL'; check.errors.push(`Cannot evaluate package: ${error.message}`); }
     return report;
   }
-  const minimum = minimumFiles(manifest.slug);
+  const minimum = minimumFiles(manifest.slug, dubs);
   const expected = {...Object.fromEntries(Object.entries(manifest.files ?? {}).filter(([key, file]) => key !== 'qa_report' && file.required === true).map(([key, file]) => [key, file.path])), ...minimum};
   const loaded = {}, hashes = {};
   for (const [key, relative] of Object.entries(expected)) {
@@ -217,7 +227,7 @@ export async function evaluateDelivery(episodePath, {probe = probeMedia, now = (
         const text = file.content.toString('utf8');
         if (/\{\{[^}]+\}\}|\b(?:TBD|PLACEHOLDER|INSERT (?:TITLE|TEXT|DESCRIPTION) HERE)\b/i.test(text) || /^\s*TODO(?:\s*:|\s*$)/m.test(text)) errors('REQUIRED_FILES_GATE').push(`${key}: nonfinal placeholder text.`);
       }
-      if (['cover_tr', 'cover_en', 'cover_es'].includes(key)) {
+      if (['tr', ...dubs].some(lang => key === `cover_${lang}`)) {
         try {
           const image = await sharp(file.content).metadata();
           demand(image.format === 'png' && image.width === 1080 && image.height === 1920, 'Cover must be an actual 1080×1920 PNG.');
@@ -265,7 +275,7 @@ export async function evaluateDelivery(episodePath, {probe = probeMedia, now = (
     copy.split(/\r?\n/).some(line => line.trim().toLowerCase() === credit)
   );
   const viewerCopy = ['cover_title', 'youtube_tags'];
-  for (const lang of ['tr', ...LANGUAGES]) {
+  for (const lang of ['tr', ...dubs]) {
     for (const kind of ['title', 'description', 'hashtags', 'captions']) viewerCopy.push(`${kind}_${lang}`);
   }
   for (const key of viewerCopy) {
@@ -292,7 +302,7 @@ export async function evaluateDelivery(episodePath, {probe = probeMedia, now = (
   } catch (error) {
     if (error.code !== 'ENOENT') errors('REQUIRED_FILES_GATE').push(`picture_timeline: ${error.message}`);
   }
-  const keys = ['master_tr', ...LANGUAGES.flatMap(lang => ['wav', 'mp3'].map(ext => `youtube_dub_${lang}_${ext}`))];
+  const keys = ['master_tr', ...dubs.flatMap(lang => ['wav', 'mp3'].map(ext => `youtube_dub_${lang}_${ext}`))];
   for (const key of keys) {
     try {
       demand(loaded[key], `${key} is missing.`);
@@ -314,7 +324,7 @@ export async function evaluateDelivery(episodePath, {probe = probeMedia, now = (
   for (const [key, media] of Object.entries(report.media)) {
     if (!finite(media.start_seconds) || !finite(media.zero_start_tolerance_seconds) || Math.abs(media.start_seconds) > media.zero_start_tolerance_seconds) errors('TIMELINE_GATE').push(`${key}: presentation timeline must start at zero.`);
   }
-  for (const lang of LANGUAGES) {
+  for (const lang of dubs) {
     if (!SHA.test(hashes[`youtube_dub_${lang}_wav`] ?? '') || manifest.caption_timing?.[lang]?.authority?.audio_sha256 !== hashes[`youtube_dub_${lang}_wav`]) errors('TIMELINE_GATE').push(`${lang}: caption timing authority is not bound to the current final WAV hash.`);
     try {
       const evidence = JSON.parse(loaded[`alignment_${lang}`]?.content.toString('utf8') ?? 'null');
@@ -324,7 +334,7 @@ export async function evaluateDelivery(episodePath, {probe = probeMedia, now = (
   try {
     const evidence = JSON.parse(loaded.semantic_sync?.content.toString('utf8') ?? 'null');
     demand(evidence?.schema_version === 1 && evidence.master_sha256 === hashes.master_tr && SHA.test(hashes.master_tr ?? ''), 'Missing/stale semantic review master hash.');
-    for (const lang of LANGUAGES) {
+    for (const lang of dubs) {
       const review = evidence.languages?.[lang];
       demand(review && review.status === 'PASS' && review.wav_sha256 === hashes[`youtube_dub_${lang}_wav`] && review.mp3_sha256 === hashes[`youtube_dub_${lang}_mp3`] && SHA.test(review.wav_sha256 ?? '') && SHA.test(review.mp3_sha256 ?? ''), `${lang}: semantic review is missing or bound to other audio.`);
       demand(['meaning_preserved', 'clause_order_preserved', 'cumulative_sync_reviewed', 'closure_covered'].every(key => review[key] === true) && typeof review.reviewed_by === 'string' && review.reviewed_by.trim() && dateTime(review.reviewed_at), `${lang}: semantic/cumulative sync review is incomplete.`);

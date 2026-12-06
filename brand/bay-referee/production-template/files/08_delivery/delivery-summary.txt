@@ -5,13 +5,13 @@ Planlanan Türkçe master: 03_video/{{slug}}-bay-referee-tr.mp4
 Planlanan Türkçe anlatım: 02_audio/tr/narration-tr.wav / narration-tr.mp3
 Planlanan Türkçe altyazı: 04_captions/captions-tr.srt; authority final TR anlatım ve native Whisper/word-map.
 Planlanan final EN yükleme dublajı: 02_audio/en/youtube-dub-en.wav / youtube-dub-en.mp3
-Planlanan final ES yükleme dublajı: 02_audio/es/youtube-dub-es.wav / youtube-dub-es.mp3
+Planlanan final DE yükleme dublajı: 02_audio/de/youtube-dub-de.wav / youtube-dub-de.mp3
 İki format da t=0'dan kapanış dahil tam master süresine kadar: tolerans ±0,05 s.
 Native narration, Whisper ve native word-map iç kaynak olarak ayrıca korunur.
-Final EN/ES SRT: 04_captions/captions-en.srt / captions-es.srt; authority ilgili final youtube-dub WAV ve hizalanmış word-map.
-Planlanan kapaklar: 05_cover/cover-tr-1080x1920.png / cover-en-1080x1920.png / cover-es-1080x1920.png
+Final EN/DE SRT: 04_captions/captions-en.srt / captions-de.srt; authority ilgili final youtube-dub WAV ve hizalanmış word-map.
+Planlanan kapaklar: 05_cover/cover-tr-1080x1920.png / cover-en-1080x1920.png / cover-de-1080x1920.png
 Kapaklar aynı görsel ve yerleşim; yalnız metin dili değişir. Güvenli crop: 1080×1350, y=285–1635.
-Planlanan sosyal metinler: 06_social/title-{tr,en,es}.txt, description-{tr,en,es}.txt, hashtags-{tr,en,es}.txt, youtube-tags.txt
+Planlanan sosyal metinler: 06_social/title-{tr,en,de}.txt, description-{tr,en,de}.txt, hashtags-{tr,en,de}.txt, youtube-tags.txt
 Her dil için ortak açıklama hazırlanır. Araştırma kaynakları iç dosyalarda kalır. Zorunlu kamusal atfın durumu ayrı, izinli yayın yüzeyi için belirtilir.
 İç araştırma ve atıf: 01_script/claims-sources.json, 07_assets/sources.md, 07_assets/credits.txt, 07_assets/asset-manifest.json.
 Semantik inceleme kanıtı: 08_delivery/semantic-sync.json — NOT_RUN

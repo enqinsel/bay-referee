@@ -93,11 +93,12 @@ test('real ffprobe adapter treats execution errors, decoder diagnostics and malf
 });
 
 /** No production media or audio/video is made. Small deterministic PNGs exercise real image metadata. */
-async function fixture(t) {
+async function fixture(t, third = 'de') {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'bay-referee-delivery-qa-'));
   t.after(() => fs.rm(root, {recursive: true, force: true}));
   const raw = await fs.readFile(path.join(project, 'brand/bay-referee/production-template/files/08_delivery/manifest.json'), 'utf8');
-  const manifest = JSON.parse(raw.replaceAll('{{slug}}', 'qa-fixture').replaceAll('{{created_at}}', date));
+  const profile = third === 'es' ? raw.replace(/(?<=["/_-])de(?=["/_.-])/g, 'es') : raw;
+  const manifest = JSON.parse(profile.replaceAll('{{slug}}', 'qa-fixture').replaceAll('{{created_at}}', date));
   manifest.status = 'IN_PROGRESS';
   async function put(key, content) {
     const record = manifest.files[key];
@@ -109,11 +110,12 @@ async function fixture(t) {
     Object.assign(record, {status: 'GENERATED', sha256: hash(data), bytes: Buffer.byteLength(data), generated_at: date});
   }
   for (const key of Object.keys(manifest.files)) if (key !== 'qa_report') await put(key, `inert test fixture ${key}`);
+  await put('episode_metadata', {languages: {master: 'tr', alternate_narration: ['en', third]}});
   await put('asset_manifest', provenance(mediaAsset('VERIFIED')));
   const png = await sharp({create: {width: 1080, height: 1920, channels: 3, background: 'white'}}).png().toBuffer();
-  for (const lang of ['tr', 'en', 'es']) await put(`cover_${lang}`, png);
+  for (const lang of ['tr', 'en', third]) await put(`cover_${lang}`, png);
   const semantic = {schema_version: 1, master_sha256: manifest.files.master_tr.sha256, languages: {}};
-  for (const lang of ['en', 'es']) {
+  for (const lang of ['en', third]) {
     const common = {wav_sha256: manifest.files[`youtube_dub_${lang}_wav`].sha256, mp3_sha256: manifest.files[`youtube_dub_${lang}_mp3`].sha256};
     await put(`alignment_${lang}`, {schema_version: 1, kind: 'youtube_dub_alignment', language: lang, master_sha256: semantic.master_sha256, ...common, timeline_start_seconds: 0, full_master_including_closure: true, time_stretched: false, speed_factor: 1, auto_trimmed: false, silence_policy: 'preserve_or_insert', status: 'PASS'});
     semantic.languages[lang] = {...common, meaning_preserved: true, clause_order_preserved: true, cumulative_sync_reviewed: true, closure_covered: true, status: 'PASS', reviewed_by: 'test reviewer', reviewed_at: date};
@@ -156,6 +158,19 @@ async function finishPackage(f) {
   await f.save();
 }
 
+test('historical Spanish packages need matching episode and manifest language profiles', async t => {
+  const f = await fixture(t, 'es');
+  const run = () => evaluateDelivery(f.root, {probe: () => measured(58)});
+  const historical = await run();
+  assert.equal(historical.status, 'PASS', JSON.stringify(historical.checks));
+  assert(historical.media.youtube_dub_es_wav);
+  await f.put('episode_metadata', {languages: {master: 'tr', alternate_narration: ['en', 'de']}});
+  await f.save();
+  const mixed = await run();
+  assert.equal(mixed.status, 'FAIL');
+  assert(mixed.checks.REQUIRED_FILES_GATE.errors.some(error => error.includes('script_de')));
+});
+
 test('independent complete evidence passes; QA output is not a circular input prerequisite', async t => {
   const f = await fixture(t);
   const before = await fs.readFile(path.join(f.root, '08_delivery/manifest.json'));
@@ -177,7 +192,7 @@ test('manifest duration/PASS claims cannot bypass measured mismatch or semantic 
   const badDuration = await evaluateDelivery(f.root, {probe: file => measured(file.endsWith('youtube-dub-en.mp3') ? 58.051 : 58)});
   assert.equal(badDuration.checks.DUB_DURATION_GATE.status, 'FAIL');
   assert.equal(badDuration.status, 'FAIL');
-  f.semantic.languages.es.cumulative_sync_reviewed = false;
+  f.semantic.languages.de.cumulative_sync_reviewed = false;
   await f.put('semantic_sync', f.semantic); await f.save();
   const semanticFail = await evaluateDelivery(f.root, {probe: () => measured(58)});
   assert.equal(semanticFail.checks.DUB_DURATION_GATE.status, 'PASS');
@@ -188,15 +203,15 @@ test('manifest duration/PASS claims cannot bypass measured mismatch or semantic 
 test('stale hashes, missing required files and missing MP3 all block readiness', async t => {
   const f = await fixture(t);
   await fs.appendFile(path.join(f.root, f.manifest.files.cover_en.path), 'changed');
-  await fs.rm(path.join(f.root, f.manifest.files.youtube_dub_es_mp3.path));
-  delete f.manifest.files.title_es;
+  await fs.rm(path.join(f.root, f.manifest.files.youtube_dub_de_mp3.path));
+  delete f.manifest.files.title_de;
   await f.save();
   const report = await evaluateDelivery(f.root, {probe: () => measured(58)});
   assert.equal(report.status, 'FAIL');
   assert.equal(report.checks.FILE_INTEGRITY_GATE.status, 'FAIL');
   assert.equal(report.checks.REQUIRED_FILES_GATE.status, 'FAIL');
   assert.equal(report.checks.DUB_DURATION_GATE.status, 'FAIL');
-  assert(report.checks.REQUIRED_FILES_GATE.errors.some(error => error.includes('title_es')));
+  assert(report.checks.REQUIRED_FILES_GATE.errors.some(error => error.includes('title_de')));
 });
 
 test('positive presentation offset, unreviewed trimming and stale semantic binding fail separately', async t => {
@@ -213,15 +228,15 @@ test('positive presentation offset, unreviewed trimming and stale semantic bindi
 
 test('cover dimensions, nonfinal text, public source headings/URLs and stale caption authority fail', async t => {
   const f = await fixture(t);
-  await f.put('cover_es', await sharp({create: {width: 1280, height: 720, channels: 3, background: 'white'}}).png().toBuffer());
+  await f.put('cover_de', await sharp({create: {width: 1280, height: 720, channels: 3, background: 'white'}}).png().toBuffer());
   await f.put('title_en', 'PLACEHOLDER title');
   await f.put('description_en', 'Sources:\nIFAB https://example.org/rules');
-  f.manifest.caption_timing.es.authority.audio_sha256 = f.manifest.files.audio_es_wav.sha256;
+  f.manifest.caption_timing.de.authority.audio_sha256 = f.manifest.files.audio_de_wav.sha256;
   await f.save();
   const report = await evaluateDelivery(f.root, {probe: () => measured(58)});
   assert.equal(report.checks.DUB_DURATION_GATE.status, 'PASS');
   assert.equal(report.checks.REQUIRED_FILES_GATE.status, 'FAIL');
-  for (const key of ['cover_es', 'title_en', 'description_en']) assert(report.checks.REQUIRED_FILES_GATE.errors.some(error => error.startsWith(key)));
+  for (const key of ['cover_de', 'title_en', 'description_en']) assert(report.checks.REQUIRED_FILES_GATE.errors.some(error => error.startsWith(key)));
   assert.equal(report.checks.TIMELINE_GATE.status, 'FAIL');
   assert(report.checks.TIMELINE_GATE.errors.some(error => error.includes('caption timing authority')));
   assert.equal(report.scope, 'automated_delivery_gates_only');
@@ -237,12 +252,12 @@ test('viewer copy excludes source labels in all languages, including a verified 
   const labels = {
     description_en: 'Who scored?\n\nCover photography\n' + credit,
     description_tr: 'Maçın hikâyesi.\nKaynak: Anadolu Ajansı',
-    description_es: 'La historia.\nCréditos: agencia.',
+    description_de: 'Die Geschichte.\nBildnachweis: Agentur.',
     title_en: 'The Match | Archive footage: 2019',
     title_tr: 'Old Trafford • 2013 arşivi',
-    hashtags_es: '#fútbol #GettyImages',
+    hashtags_de: '#Fußball #Bildquelle',
     captions_en: 'ABD–Avustralya • 19 Haziran 2026 arşivi',
-    captions_es: 'Görüntü: Mayıs 2024',
+    captions_de: 'Archivmaterial: Mai 2024',
     youtube_tags: 'football, see https://example.org/report',
     cover_title: '[TR]\nARŞİV • 2019\n[EN]\nTHE FINAL',
     captions_tr: '1\n00:00:00,000 --> 00:00:02,000\nFotoğraf: Foto Muhabiri',
@@ -267,7 +282,7 @@ test('checks visible picture overlays while ignoring internal source metadata an
   assert.equal(failed.checks.REQUIRED_FILES_GATE.errors.filter(e => e.startsWith('picture_timeline:')).length, 3);
   await fs.writeFile(timeline, JSON.stringify({shots: [
     {title: 'Tottenham • 2019', caption: '22 Kasım • Anfield', source: 'Source: Getty Images'},
-    {title: '«Fue una decisión difícil»', caption: 'El archivo del club conserva la entrevista.', original_mark: '© broadcaster'},
+    {title: '„Das war eine schwere Entscheidung“', caption: 'Das Vereinsarchiv bewahrt das Interview auf.', original_mark: '© broadcaster'},
   ]}));
   const clean = await run();
   assert.equal(clean.status, 'PASS', JSON.stringify(clean.checks));
@@ -281,10 +296,10 @@ test('clean copy accepts story dates and quotations; READY requires a separate v
   await f.put('asset_manifest', provenance(asset));
   await f.put('description_tr', '13 Kasım’da United açıkladı. Pochettino “Zor bir karardı” dedi.');
   await f.put('description_en', 'On 13 November Manchester United confirmed his appointment.');
-  await f.put('description_es', 'El 13 de noviembre, el entrenador habló en Atlanta. El archivo del club conserva su primera entrevista.');
+  await f.put('description_de', 'Am 13. November sprach der Trainer in Atlanta. Das Vereinsarchiv bewahrt sein erstes Interview auf.');
   await f.put('captions_tr', 'Tottenham • 2019\n22 Kasım • Anfield\nKulübün arşivi eski maçlara ışık tutuyor.');
-  await f.put('title_es', 'Un archivo para recordar la final');
-  await f.put('cover_title', '[TR]\n2030’A İMZA\n[EN]\nSIGNED UNTIL 2030\n[ES]\nFIRMÓ HASTA 2030');
+  await f.put('title_de', 'Das Finale im Vereinsarchiv');
+  await f.put('cover_title', '[TR]\n2030’A İMZA\n[EN]\nSIGNED UNTIL 2030\n[DE]\nVERTRAG BIS 2030');
   await f.put('credits', 'P. Silva — retained internal credit.');
   await finishPackage(f);
   const run = () => evaluateDelivery(f.root, {probe: () => measured(58), regenerateReport: true});
@@ -385,7 +400,7 @@ test('probe failures, nonfinite observations and a media mutation during probing
   const report = await evaluateDelivery(f.root, {probe: async file => {
     if (file.endsWith('.mp4')) return measured(NaN);
     if (file.endsWith('youtube-dub-en.wav')) throw new Error('decoder failed');
-    if (file.endsWith('youtube-dub-es.wav')) await fs.appendFile(file, 'changed during probe');
+    if (file.endsWith('youtube-dub-de.wav')) await fs.appendFile(file, 'changed during probe');
     return measured(58);
   }});
   assert.equal(report.status, 'FAIL');
